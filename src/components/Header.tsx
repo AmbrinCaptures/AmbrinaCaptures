@@ -72,8 +72,8 @@ export function Header() {
               {isActive(item.href) ? <span className="absolute inset-x-0 -bottom-0.5 h-px bg-ivory" aria-hidden="true" /> : null}
             </Link>
           ))}
-          <Link href="/contact?path=project" className="btn-line min-h-11 px-5">
-            Start a project
+          <Link href="/contact?path=session" className="btn-line min-h-11 px-5">
+            Book a session
           </Link>
         </nav>
 
