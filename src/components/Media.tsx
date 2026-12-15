@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ratioLabel, type MediaAsset } from "@/content/media";
+import { AmbientVideo } from "@/components/AmbientVideo";
 
 type Props = {
   asset: MediaAsset;
@@ -38,6 +39,14 @@ export function Media({ asset, className = "", sizes = "100vw", priority, fill, 
           </span>
           {asset.note ? <span className="meta block w-full max-w-md opacity-80">{asset.note}</span> : null}
         </div>
+      </div>
+    );
+  }
+
+  if (asset.kind === "video" && asset.loop) {
+    return (
+      <div className={`${box} overflow-hidden bg-surface ${className}`} style={style}>
+        <AmbientVideo asset={asset} className={imgClassName} />
       </div>
     );
   }

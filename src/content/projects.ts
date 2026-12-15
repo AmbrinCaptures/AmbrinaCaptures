@@ -1,4 +1,4 @@
-import { sizes, type ImageAsset, type MediaAsset } from "./media";
+import { clip, sizes, type ImageAsset, type MediaAsset } from "./media";
 
 /**
  * Portfolio content.
@@ -60,7 +60,7 @@ export type Project = {
   year?: string;
   location?: string;
   summary: string;
-  cover: ImageAsset;
+  cover: MediaAsset;
   /** Position in the home page's Selected Work (1 = first). */
   featured?: number;
   published: boolean;
@@ -109,7 +109,7 @@ export const projects: Project[] = [
     summary:
       "Traveling the circuit to film elite girls' basketball, with short-form social content and game coverage delivered the same day.",
     cover: cover("Nike EYBL Girls"),
-    featured: 1,
+    featured: 3,
     published: true,
     caseStudy: {
       status: "draft",
@@ -130,8 +130,8 @@ export const projects: Project[] = [
     role: "Video content editor",
     location: "Phoenix",
     summary: "Video content editing for Phoenix's NBA and WNBA franchises, working inside their content operation.",
-    cover: portrait("Phoenix Suns and Phoenix Mercury", "Only use team footage you have permission to show. 1600×2000 (4:5)."),
-    featured: 2,
+    cover: clip("suns-pregame-loop", "Black-and-white pregame warmups on an NBA court", 600, 800),
+    featured: 1,
     published: true,
   },
   {
@@ -145,7 +145,7 @@ export const projects: Project[] = [
     summary:
       "Videography and editing across 18 NCAA Division I programs, including content production for men's basketball.",
     cover: cover("Grand Canyon University Athletics"),
-    featured: 3,
+    featured: 4,
     published: true,
   },
   {
@@ -160,7 +160,7 @@ export const projects: Project[] = [
     summary:
       "Game recaps and complete photographic coverage of the women's program, used for promotion and team documentation.",
     cover: portrait("Phoenix College Women's Basketball"),
-    featured: 4,
+    featured: 5,
     published: true,
     caseStudy: {
       status: "draft",
@@ -209,7 +209,8 @@ export const projects: Project[] = [
     year: "2024",
     location: "Arizona",
     summary: "Same-day daily recaps from an elite high school basketball showcase, distributed through a local news station.",
-    cover: cover("Section 7"),
+    cover: clip("section7-loop", "Girls' basketball game at the Section 7 showcase", 960, 540),
+    featured: 2,
     published: true,
   },
   {

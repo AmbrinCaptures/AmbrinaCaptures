@@ -27,6 +27,8 @@ export type VideoAsset = {
   src?: string;
   /** Poster image shown before playback and when motion is reduced. */
   poster?: string;
+  /** A silent clip that loops while on screen, with no controls but a pause button. */
+  loop?: boolean;
   alt: string;
   width: number;
   height: number;
@@ -34,6 +36,17 @@ export type VideoAsset = {
 };
 
 export type MediaAsset = ImageAsset | VideoAsset;
+
+/** A silent looping clip from /public/media/video, with its poster frame beside it. */
+export const clip = (file: string, alt: string, width: number, height: number): VideoAsset => ({
+  kind: "video",
+  src: `/media/video/${file}.mp4`,
+  poster: `/media/video/${file}.jpg`,
+  loop: true,
+  alt,
+  width,
+  height,
+});
 
 const img = (alt: string, width: number, height: number, note?: string, src?: string): ImageAsset => ({
   kind: "image",
@@ -53,11 +66,11 @@ export const media = {
   ),
 
   founderPortrait: img(
-    "Ambrina Zahara courtside with her camera",
-    405,
-    451,
-    "Replace with a high-resolution editorial portrait, 1600×2000 (4:5).",
-    "/media/founder-courtside.jpg",
+    "Ambrina Zahara smiling with a cinema camera on her shoulder",
+    768,
+    1024,
+    "Send the full-size original of this portrait when you can; this copy is 768×1024.",
+    "/media/founder-portrait.jpg",
   ),
 
   founderAtWork: img(
@@ -67,12 +80,20 @@ export const media = {
     "Behind-the-scenes portrait of you working, 1600×2000 (4:5).",
   ),
 
-  manifestoStill: img(
-    "A quiet moment after the final whistle",
-    2400,
-    1350,
-    "A quiet, human frame: an embrace, an empty gym, a parent in the stands. 2400×1350 (16:9).",
-  ),
+  manifestoStill: clip("manifesto-loop", "A coach and player embrace on a football field at golden hour", 1280, 720),
+
+  // Work page: featured film and clips.
+  section7Recap: {
+    kind: "video",
+    src: "/media/video/section7-recap.mp4",
+    poster: "/media/video/section7-recap.jpg",
+    alt: "Section 7 basketball showcase recap film",
+    width: 1280,
+    height: 720,
+  } as VideoAsset,
+  sunsPregame: clip("suns-pregame-loop", "Black-and-white pregame warmups on an NBA court", 600, 800),
+  sunsDunks: clip("suns-dunks-loop", "Phoenix Suns game action and a dunk", 960, 540),
+  sunsBench: clip("suns-bench-loop", "A Phoenix Suns player on the bench before a game", 960, 540),
 
   ogImage: img("AmbrinaCaptures", 1200, 630, "Social share image, 1200×630."),
 } as const;

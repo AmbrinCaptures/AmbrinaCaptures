@@ -3,6 +3,9 @@ import { publishedProjects } from "@/content/projects";
 import { WorkIndex } from "@/components/WorkIndex";
 import { LineReveal } from "@/components/Reveal";
 import { ClosingCta } from "@/components/sections/ClosingCta";
+import { Media } from "@/components/Media";
+import { Reveal } from "@/components/Reveal";
+import { media } from "@/content/media";
 import { pageMetadata, pageSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -29,7 +32,44 @@ export default function WorkPage() {
           involved: on staff, covering an event, or hired directly through AmbrinaCaptures.
         </p>
       </section>
-      <section className="shell pb-24" aria-label="Projects">
+      {/* Featured film: the one piece with sound, played on request. */}
+      <section aria-labelledby="film-title" className="shell pb-20 md:pb-28">
+        <Reveal>
+          <figure>
+            <Media asset={media.section7Recap} sizes="100vw" />
+            <figcaption className="mt-5 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+              <h2 id="film-title" className="display-sm">
+                Section 7 showcase recap
+              </h2>
+              <p className="meta">Event coverage</p>
+            </figcaption>
+          </figure>
+        </Reveal>
+      </section>
+
+      {/* Short clips from staff work with the Suns. */}
+      <section aria-labelledby="clips-title" className="shell pb-24 md:pb-32">
+        <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
+          <h2 id="clips-title" className="display-sm">
+            Phoenix Suns clips
+          </h2>
+          <p className="meta">Staff role · Video content</p>
+        </div>
+        <div className="grid gap-4 md:grid-cols-12">
+          <div className="md:col-span-4">
+            <Media asset={media.sunsPregame} sizes="(min-width: 768px) 33vw, 100vw" />
+          </div>
+          <div className="grid gap-4 md:col-span-8 md:content-between">
+            <Media asset={media.sunsDunks} sizes="(min-width: 768px) 66vw, 100vw" />
+            <Media asset={media.sunsBench} sizes="(min-width: 768px) 66vw, 100vw" />
+          </div>
+        </div>
+      </section>
+
+      <section className="shell pb-24" aria-labelledby="all-projects">
+        <h2 id="all-projects" className="meta mb-6">
+          All projects
+        </h2>
         <WorkIndex projects={publishedProjects} />
       </section>
       <ClosingCta />
