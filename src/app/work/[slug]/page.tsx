@@ -260,8 +260,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         <h2 className="display-lg max-w-[18ch]">
           Have a project like this? <span className="feel font-normal">Let&apos;s make yours.</span>
         </h2>
-        <Link href="/contact" className="btn-solid mt-10">
-          Book a shoot <span className="arrow" aria-hidden="true">→</span>
+        <Link href="/contact?path=project" className="btn-solid mt-10">
+          Start a project <span className="arrow" aria-hidden="true">→</span>
         </Link>
       </section>
     </article>

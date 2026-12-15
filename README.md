@@ -24,7 +24,7 @@ Everything you'd normally change lives in `src/content/`. You shouldn't need to 
 | `src/content/projects.ts` | Every project on the Work page and home page, and each case study |
 | `src/content/capabilities.ts` | The four capabilities and the Creative Partnerships roles |
 | `src/content/media.ts` | Showreel, founder portraits and the manifesto image |
-| `src/lib/inquiry.ts` | Booking form options: photo and video project types, session length, locations, group size, separate photo and video budget ranges, deliverables |
+| `src/lib/inquiry.ts` | Booking form options: the two pathways (Start a project, Book a session), project types grouped by category, session length, locations, group size, separate project and session budget ranges, deliverables |
 
 ### Projects and case studies
 

@@ -44,16 +44,16 @@ export const philosophyQuote =
 
 /**
  * Credibility section.
- * Keep the three groups separate: staff roles and event coverage are NOT
+ * Keep the three groups separate: employment, internships and event coverage are NOT
  * AmbrinaCaptures clients. Only list organizations in "clients" if they
  * hired AmbrinaCaptures directly. Logos: only add where usage is authorized.
  */
 export const credibility = {
   staff: {
-    title: "Staff and production roles",
-    note: "Work done as part of these organizations' own teams.",
+    title: "Employment and internships",
+    note: "Work done as part of these organizations' own teams. Not AmbrinaCaptures clients.",
     items: [
-      { name: "Phoenix Suns", detail: "Videography and editing" },
+      { name: "Phoenix Suns", detail: "Videography and editing internship" },
       {
         name: "Grand Canyon University Athletics",
         detail: "Videography and editing across all 18 NCAA Division I programs, including men's basketball, 2025–2026",
@@ -62,7 +62,7 @@ export const credibility = {
   },
   events: {
     title: "Event coverage",
-    note: "National and regional events filmed on site.",
+    note: "National and regional events I filmed on site for the event. Not AmbrinaCaptures clients.",
     items: [
       { name: "Nike EYBL Girls", detail: "Player mixtapes and Dick's Sporting Goods sponsorship content" },
       { name: "Section 7", detail: "Intern in 2024, videographer in 2025, lead videographer and editor in 2026" },

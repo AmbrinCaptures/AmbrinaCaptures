@@ -11,15 +11,15 @@ import { JsonLd } from "@/components/JsonLd";
 const seo = {
   title: "Sports Video Production Services in Phoenix, Arizona",
   description:
-    "Sports documentary production, basketball videography, commercial video, sports video editing and photography for teams, brands and athletes. Based in Phoenix, Arizona and available nationwide.",
+    "Sports and athletics films, commercial and brand video, post-production, and portrait and lifestyle photography from my woman-owned production company in Phoenix, Arizona. Available nationwide.",
   path: "/capabilities",
 };
 
 export const metadata: Metadata = pageMetadata(seo);
 
 const process = [
-  { t: "Conversation", d: "We talk through the goal, the audience and what success looks like for your organization." },
-  { t: "Proposal", d: "A clear scope, deliverables, schedule and investment, built around the project rather than an hourly rate." },
+  { t: "Conversation", d: "I learn the goal, the audience and what success looks like for your organization." },
+  { t: "Proposal", d: "I send a clear scope, deliverables, schedule and investment, built around the project rather than an hourly rate." },
   { t: "Production", d: "On-site filming and photography with minimal disruption to athletes, staff and game-day operations." },
   { t: "Post and delivery", d: "Edit, color and sound, with review rounds and files cut for every channel the work will live on." },
 ];
@@ -34,8 +34,9 @@ export default function CapabilitiesPage() {
           <LineReveal lines={["Made for the moment.", <span key="b" className="feel font-normal">Meaningful for a lifetime.</span>]} />
         </h1>
         <p className="mt-8 max-w-xl text-[1.125rem] text-ivory/85">
-          Whether you&apos;re a team, a brand or an athlete, I&apos;ll shape the project around what you actually need, from a
-          single game day to a full season. Not sure what that looks like yet? That&apos;s what the first conversation is for.
+          I run AmbrinaCaptures as an independent, woman-owned production company, and you work with me directly.
+          Whether you&apos;re a team, a brand, a family or an athlete, I&apos;ll shape the work around what you actually need, from
+          a single portrait session to a full season. Not sure what that looks like yet? That&apos;s what the first conversation is for.
         </p>
         <span className="sr-only">{brandLines.lifetime}</span>
       </section>
@@ -67,9 +68,14 @@ export default function CapabilitiesPage() {
         </ol>
         <p className="mt-14 max-w-xl text-ivory/85">
           Based in Phoenix and available to travel for national productions.{" "}
-          <Link href="/contact" className="underline underline-offset-4 hover:text-white">
-            Tell me about your project.
+          <Link href="/contact?path=project" className="underline underline-offset-4 hover:text-white">
+            Start a project
+          </Link>{" "}
+          or{" "}
+          <Link href="/contact?path=session" className="underline underline-offset-4 hover:text-white">
+            book a session
           </Link>
+          .
         </p>
       </section>
 

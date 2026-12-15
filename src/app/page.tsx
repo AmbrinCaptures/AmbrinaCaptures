@@ -14,7 +14,7 @@ import { services } from "@/content/services";
 const seo = {
   title: "Phoenix Sports Videographer & Photographer | AmbrinaCaptures",
   description:
-    "AmbrinaCaptures is a woman-owned sports video production company in Phoenix, Arizona: basketball videography, highlight mixtapes, brand videos, family sessions, headshots and portraits for athletes, teams, brands and families.",
+    "I'm Ambrina Zahara, a Phoenix filmmaker and the founder of AmbrinaCaptures, my independent, woman-owned production company: sports and athlete films, brand video, editing, family photos, headshots and portraits.",
   path: "/",
 };
 
@@ -72,11 +72,11 @@ export default function Home() {
               Videographer and editor with the Phoenix Suns · {credibility.recognition.replace(/\.$/, "")}
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
-              <Link href="/contact" className="btn-solid">
-                Book with me <span className="arrow" aria-hidden="true">→</span>
+              <Link href="/contact?path=project" className="btn-solid">
+                Start a project <span className="arrow" aria-hidden="true">→</span>
               </Link>
-              <Link href="#services" className="btn-line">
-                See what I offer
+              <Link href="/contact?path=session" className="btn-line">
+                Book a session
               </Link>
             </div>
           </div>
@@ -91,7 +91,8 @@ export default function Home() {
             What I can capture <span className="feel font-normal">for you.</span>
           </h2>
           <p className="mt-6 text-[1.125rem] leading-relaxed text-ivory/85">
-            Pick what you need and tell me a little about it. I&apos;ll send back a plan and a quote that fits.
+            Sports and brand films come first, with editing, portraits and family sessions alongside. Pick what you need
+            and I&apos;ll send back a plan and a quote that fits.
           </p>
           <p className="meta mt-4 text-ivory/80">Every photo and video below was shot and edited by me.</p>
         </Reveal>
@@ -101,7 +102,8 @@ export default function Home() {
               <div className="relative aspect-[4/5] overflow-hidden bg-surface">
                 <Media asset={s.media} fill className="zoom-on-hover" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
               </div>
-              <h3 className="display-sm mt-6">{s.title}</h3>
+              <p className="meta mt-6">{s.category}</p>
+              <h3 className="display-sm mt-2">{s.title}</h3>
               <p className="mt-3 text-[1rem] leading-relaxed text-ivory/85">{s.text}</p>
               <p className="meta mt-3">{s.sample}</p>
               <Link href={s.type ? `/contact?type=${s.type}` : "/contact"} className="btn-line mt-6 self-start">
@@ -116,11 +118,11 @@ export default function Home() {
                   Something <span className="feel font-normal">else?</span>
                 </h3>
                 <p className="mt-5 text-[1.0625rem] leading-relaxed">
-                  Game and event coverage, documentaries, editing your footage, or an idea that doesn&apos;t fit a box.
-                  Tell me what you&apos;re planning.
+                  Game and event coverage, documentaries, recurring content, editing your footage, or an idea that
+                  doesn&apos;t fit a box. Tell me what you&apos;re planning.
                 </p>
               </div>
-              <Link href="/contact" className="btn-solid self-start">
+              <Link href="/contact?path=project" className="btn-solid self-start">
                 Tell me about it <span className="arrow" aria-hidden="true">→</span>
               </Link>
             </div>

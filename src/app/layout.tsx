@@ -67,7 +67,7 @@ const organization = {
   ],
   slogan: "Preserving how it felt.",
   image: `${site.url}/opengraph-image`,
-  logo: `${site.url}/icon.svg`,
+  logo: `${site.url}/brand/ambrinacaptures-logo.png`,
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Creative production services",

@@ -12,10 +12,10 @@ export function Partnerships() {
             For teams that need a creative partner they can count on.
           </h2>
           <p className="mt-6 max-w-md text-ivory/85">
-            Marketing departments, agencies and athletic programs bring AmbrinaCaptures in for single campaigns and for whole
-            seasons. One point of contact, one visual voice, and work delivered when the schedule says it will be.
+            For marketing departments, agencies and athletic programs, I can come in for a single campaign or a whole season.
+            You work directly with me: one point of contact, one visual voice, and work delivered when the schedule says it will be.
           </p>
-          <Link href="/contact" className="btn-solid mt-8">
+          <Link href="/contact?path=project" className="btn-solid mt-8">
             Discuss a partnership <span className="arrow" aria-hidden="true">→</span>
           </Link>
         </Reveal>

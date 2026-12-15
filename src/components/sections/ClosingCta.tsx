@@ -12,8 +12,11 @@ export function ClosingCta() {
         </h2>
       </Reveal>
       <Reveal className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-5" delay={0.1}>
-        <Link href="/contact" className="btn-solid">
-          Book a shoot <span className="arrow" aria-hidden="true">→</span>
+        <Link href="/contact?path=project" className="btn-solid">
+          Start a project <span className="arrow" aria-hidden="true">→</span>
+        </Link>
+        <Link href="/contact?path=session" className="btn-line">
+          Book a session
         </Link>
         <a href={`mailto:${site.email}`} className="link-arrow">
           Or just email me at {site.email}

@@ -12,7 +12,7 @@ import { JsonLd } from "@/components/JsonLd";
 const seo = {
   title: "About Ambrina Zahara, Phoenix Sports Videographer",
   description:
-    "Meet Ambrina Zahara, a Phoenix sports videographer, video editor and photographer working in professional, collegiate and women's basketball, and the founder of AmbrinaCaptures.",
+    "I'm Ambrina Zahara: a Phoenix sports filmmaker, editor and photographer in professional, collegiate and women's basketball, and the founder of AmbrinaCaptures, my woman-owned production company.",
   path: "/about",
 };
 
@@ -42,7 +42,8 @@ export default function AboutPage() {
             <LineReveal lines={["Ambrina", "Zahara"]} />
           </h1>
           <p className="mt-8 max-w-lg text-[1.25rem] leading-relaxed text-ivory/90">
-            Filmmaker, editor and photographer. Founder of {site.name}.
+            Filmmaker, editor and photographer. Founder and owner of {site.name}, my independent, woman-owned production
+            company in {site.city}.
           </p>
         </div>
         <FrameReveal className="md:col-span-5 md:mt-24">

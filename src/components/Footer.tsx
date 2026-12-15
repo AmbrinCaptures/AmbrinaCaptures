@@ -10,6 +10,7 @@ export function Footer() {
           <p className="display-md">
             AmbrinaCaptures
           </p>
+          <p className="mt-4 max-w-sm text-ivory/85">An independent, woman-owned creative production company.</p>
           <p className="meta mt-5">
             {site.city}, {site.region} · {site.availability}
           </p>
@@ -48,8 +49,13 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <Link href="/contact" className="hover:text-white">
-                Book a shoot
+              <Link href="/contact?path=project" className="hover:text-white">
+                Start a project
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact?path=session" className="hover:text-white">
+                Book a session
               </Link>
             </li>
           </ul>

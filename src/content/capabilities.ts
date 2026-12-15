@@ -6,34 +6,58 @@ export type Capability = {
   includes: string[];
 };
 
+/** Four categories, sports and commercial first. Every service I offer sits in one of them. */
 export const capabilities: Capability[] = [
   {
-    slug: "sports-documentary",
-    title: "Sports & Documentary Production",
-    summary: "Athlete stories, season films, documentary features, event coverage and sports storytelling with real emotional weight.",
-    outcome: "Films your athletes and fans return to long after the season, because they show what it was like to be there.",
-    includes: ["Athlete profiles", "Season and senior films", "Documentary features", "Event and tournament coverage", "Same-day highlights"],
+    slug: "sports-athletics",
+    title: "Sports & Athletics",
+    summary: "Athlete features, season films, team campaigns and event coverage, told with real emotional weight.",
+    outcome: "Films athletes, families and fans return to long after the season, because they show what it was like to be there.",
+    includes: [
+      "Athlete features and profiles",
+      "Season and senior films",
+      "Team campaigns",
+      "Documentary features",
+      "Game, event and tournament coverage",
+      "Same-day highlights",
+      "Athlete highlight mixtapes",
+      "Game and event photography",
+    ],
   },
   {
-    slug: "brand-campaign",
-    title: "Brand & Campaign Production",
-    summary: "Commercial video, branded storytelling and campaign assets built around what your organization needs to achieve.",
-    outcome: "Campaign work rooted in real athletes and real moments, cut for every channel it needs to run on.",
-    includes: ["Campaign films", "Product and launch content", "Social-first campaign assets", "Recruitment and ticketing content", "Sponsor deliverables"],
+    slug: "commercial-brand",
+    title: "Commercial & Brand",
+    summary: "Brand films, promotional videos and recurring content production, built around what your organization needs to achieve.",
+    outcome: "Work rooted in real people and real moments, cut for every channel it needs to run on.",
+    includes: [
+      "Brand films",
+      "Promotional and launch videos",
+      "Recurring monthly or seasonal content",
+      "Social-first campaign assets",
+      "Sponsor deliverables",
+      "Recruitment and ticketing content",
+      "Commercial and product stills",
+    ],
   },
   {
     slug: "post-production",
     title: "Post-Production",
-    summary: "Video editing, color grading, sound design, short-form content, campaign edits and editorial support.",
+    summary: "Video editing, short-form content and overflow editing, from a single cut to a busy season.",
     outcome: "An editor who understands sport and pace, and delivers on deadline when the schedule moves.",
-    includes: ["Athlete highlight mixtapes", "Long and short-form editing", "Color grading", "Sound design", "Social cutdowns", "Overflow editing for in-house teams"],
+    includes: [
+      "Long and short-form editing",
+      "Short-form and social cutdowns",
+      "Color grading",
+      "Sound design",
+      "Overflow editing for in-house teams",
+    ],
   },
   {
-    slug: "photography",
-    title: "Photography",
-    summary: "Sports, family sessions, headshots, portraits, commercial imagery and athlete branding.",
-    outcome: "Images with the same eye as the films, so stills and motion feel like one campaign.",
-    includes: ["Game and event photography", "Family sessions", "Headshots", "Portraits and athlete portraits", "Media day", "Commercial and product stills"],
+    slug: "portraits-lifestyle",
+    title: "Portraits & Lifestyle",
+    summary: "Family photography, headshots and personal branding, relaxed and true to the people in them.",
+    outcome: "Images with the same eye as the films. The kind you still frame years from now.",
+    includes: ["Family sessions", "Headshots", "Personal branding", "Senior and creative portraits", "Athlete portraits"],
   },
 ];
 

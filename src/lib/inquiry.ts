@@ -2,27 +2,66 @@ import { z } from "zod";
 
 /** Shared between the inquiry form (client) and /api/inquiry (server). */
 
-/** Photo sessions get their own questions (length, locations, group size) and budget ranges. */
-export const photoTypes = ["Family photos", "Headshots", "Portraits"] as const;
+/**
+ * Two ways in:
+ * - "project": commercial clients, sports organizations and creative partnerships.
+ * - "session": families, individual athletes and portrait clients.
+ */
+export const paths = ["project", "session"] as const;
+export type Path = (typeof paths)[number];
+export const pathInfo: Record<Path, { title: string; text: string }> = {
+  project: {
+    title: "Start a project",
+    text: "For brands, teams, schools, events and creative partnerships.",
+  },
+  session: {
+    title: "Book a session",
+    text: "For families, individual athletes, headshots and portraits.",
+  },
+};
 
-export const videoTypes = [
-  "Athlete highlight mixtape",
-  "Brand or team video",
+/** Photo sessions get their own questions (length, locations, group size). */
+export const photoTypes = ["Family photos", "Headshots", "Portraits", "Personal branding photos"] as const;
+
+/** Everything on the session path: photo sessions plus a highlight mixtape for an individual athlete. */
+export const sessionTypes = [...photoTypes, "Athlete highlight mixtape"] as const;
+
+/** Project types, grouped the way the Capabilities page groups the work. */
+export const projectGroups = [
+  {
+    title: "Sports & Athletics",
+    types: ["Athlete feature or documentary", "Team campaign or season film", "Game or event coverage"],
+  },
+  { title: "Commercial & Brand", types: ["Brand film or promotional video", "Recurring content production"] },
+  { title: "Post-Production", types: ["Editing, short-form or overflow editing"] },
+  { title: "Something bigger", types: ["Ongoing creative partnership", "Something else"] },
+] as const;
+
+export const projectOnlyTypes = [
+  "Athlete feature or documentary",
+  "Team campaign or season film",
   "Game or event coverage",
-  "Sports or documentary production",
-  "Post-production and editing",
+  "Brand film or promotional video",
+  "Recurring content production",
+  "Editing, short-form or overflow editing",
   "Ongoing creative partnership",
   "Something else",
 ] as const;
 
-export const projectTypes = [...photoTypes, ...videoTypes] as const;
+export const projectTypes = [...sessionTypes, ...projectOnlyTypes] as const;
 export type ProjectType = (typeof projectTypes)[number];
 export const isPhotoType = (t: string | null | undefined) => (photoTypes as readonly string[]).includes(t ?? "");
+export const pathOf = (t: string | null | undefined): Path | "" =>
+  (sessionTypes as readonly string[]).includes(t ?? "")
+    ? "session"
+    : (projectOnlyTypes as readonly string[]).includes(t ?? "")
+      ? "project"
+      : "";
 
 /** Short names for links that pre-fill the project type, as in /contact?type=family. */
 export const projectTypeLinks: Record<string, ProjectType> = {
   mixtape: "Athlete highlight mixtape",
-  brand: "Brand or team video",
+  brand: "Brand film or promotional video",
   family: "Family photos",
   headshots: "Headshots",
   portraits: "Portraits",
@@ -40,9 +79,9 @@ export const locationCounts = ["1 location", "2 locations", "3 or more", "Help m
 export const groupSizes = ["Just me", "2 to 4 people", "5 to 8 people", "9 or more"] as const;
 
 /** Budget ranges, not prices: they help me suggest the right session or scope. */
-export const photoBudgets = ["Under $150", "$150–$300", "$300–$500", "$500–$1,000", "$1,000+", "Not sure yet"] as const;
+export const sessionBudgets = ["Under $150", "$150–$300", "$300–$500", "$500–$1,000", "$1,000+", "Not sure yet"] as const;
 
-export const videoBudgets = [
+export const projectBudgets = [
   "Under $500",
   "$500–$1,000",
   "$1,000–$2,500",
@@ -69,9 +108,11 @@ const budgets = [
 ] as const;
 
 export const deliverableOptions = [
-  "Hero film or feature",
+  "Brand or campaign film",
+  "Athlete or team feature",
+  "Event or game coverage",
   "Short-form and social edits",
-  "Event coverage",
+  "Recurring monthly or seasonal content",
   "Photography",
   "Editing of existing footage",
   "Not sure yet",
@@ -92,6 +133,7 @@ const optionalChoice = <T extends readonly [string, ...string[]]>(values: T) =>
   z.union([z.enum(values), z.literal("")]).optional().default("");
 
 export const inquirySchema = z.object({
+  path: z.enum(paths, { message: "Please choose Start a project or Book a session." }),
   projectType: z.enum(projectTypes, { message: "Please choose what you'd like to book." }),
   sessionLength: optionalChoice(sessionLengths),
   locations: optionalChoice(locationCounts),
@@ -110,6 +152,9 @@ export const inquirySchema = z.object({
   // Spam protection: a hidden field people never fill, and the time the form was opened.
   website: z.string().max(0).optional().default(""),
   startedAt: z.number().int().positive(),
+}).refine((d) => pathOf(d.projectType) === d.path, {
+  path: ["projectType"],
+  message: "Please choose one of the options for this kind of booking.",
 });
 
 export type Inquiry = z.infer<typeof inquirySchema>;

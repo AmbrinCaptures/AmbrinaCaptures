@@ -4,8 +4,9 @@ import { clip, media, sizes, type ImageAsset, type MediaAsset } from "./media";
  * Portfolio content.
  *
  * Rules that keep the site honest:
- * - `relationship` must reflect how the work happened. Staff roles and event
- *   coverage are not AmbrinaCaptures clients.
+ * - `relationship` must reflect how the work happened. Employment, internships
+ *   and event coverage are not AmbrinaCaptures clients. "Independent client"
+ *   means the client hired AmbrinaCaptures directly.
  * - Only add results you can verify. Results with `verified: false` are
  *   stored but never shown.
  * - A project's `cover` is optional. Without one it shows as text only.
@@ -23,7 +24,7 @@ export const disciplines = [
 ] as const;
 export type Discipline = (typeof disciplines)[number];
 
-export type Relationship = "Staff role" | "Event coverage" | "Independent client" | "Original production";
+export type Relationship = "Employment" | "Internship" | "Event coverage" | "Independent client" | "Original production";
 
 export type Deliverable = {
   title: string;
@@ -114,11 +115,11 @@ export const projects: Project[] = [
     slug: "phoenix-suns",
     title: "Phoenix Suns",
     organization: "Phoenix Suns",
-    relationship: "Staff role",
+    relationship: "Internship",
     disciplines: ["Sports storytelling", "Editing"],
     role: "Videographer and editor",
     location: "Phoenix",
-    summary: "Videography and editing for the Phoenix Suns, working inside the team's content operation.",
+    summary: "Videography and editing as an intern inside the Phoenix Suns' own content team.",
     cover: clip("suns-pregame-loop", "Black-and-white pregame warmups on an NBA court", 600, 800),
     featured: 1,
     published: true,
@@ -127,7 +128,7 @@ export const projects: Project[] = [
     slug: "gcu-athletics",
     title: "Grand Canyon University Athletics",
     organization: "Grand Canyon University",
-    relationship: "Staff role",
+    relationship: "Employment",
     disciplines: ["Sports storytelling", "Editing"],
     role: "Videographer and editor",
     year: "2025–2026",

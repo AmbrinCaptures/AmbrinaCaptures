@@ -49,7 +49,7 @@ export default async function OpengraphImage() {
               </span>
             </div>
           </div>
-          <div style={{ display: "flex", fontSize: 22, color: "#a5a59f" }}>ambrinacaptures.com · Book a shoot</div>
+          <div style={{ display: "flex", fontSize: 22, color: "#a5a59f" }}>ambrinacaptures.com · Woman-owned production company</div>
         </div>
       </div>
     ),

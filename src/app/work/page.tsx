@@ -13,7 +13,7 @@ import { JsonLd } from "@/components/JsonLd";
 const seo = {
   title: "Sports Video & Photography Portfolio",
   description:
-    "Basketball films, game recaps, event coverage and sports photography by Phoenix sports videographer Ambrina Zahara, including work with Nike EYBL Girls, the Phoenix Suns and GCU Athletics.",
+    "Basketball films, game recaps, event coverage and photography I've shot and edited, from my work with Nike EYBL Girls, the Phoenix Suns and GCU Athletics to independent clients of AmbrinaCaptures.",
   path: "/work",
 };
 
@@ -29,8 +29,9 @@ export default function WorkPage() {
           <LineReveal lines={["Work that", <span key="b" className="feel font-normal">stays.</span>]} />
         </h1>
         <p className="mt-8 max-w-xl text-[1.125rem] text-ivory/85">
-          Films, photos and edits from the teams, events and athletes I&apos;ve worked with. Each project shows how I was
-          involved: on staff, covering an event, or hired directly through AmbrinaCaptures.
+          Films, photos and edits from the teams, events and athletes I&apos;ve worked with. Each project is labeled with how I
+          was involved: employed or interning on an organization&apos;s own team, covering an event, or hired directly by an
+          independent client of AmbrinaCaptures.
         </p>
       </section>
       {/* Featured film: the one piece with sound, played on request. */}
@@ -50,13 +51,13 @@ export default function WorkPage() {
         </Reveal>
       </section>
 
-      {/* Short clips from staff work with the Suns. */}
+      {/* Short clips from my internship with the Suns. */}
       <section aria-labelledby="clips-title" className="shell pb-24 md:pb-32">
         <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
           <h2 id="clips-title" className="display-sm">
             Phoenix Suns clips
           </h2>
-          <p className="meta">Staff role · Video content</p>
+          <p className="meta">Internship · Video content</p>
         </div>
         <div className="grid gap-4 md:grid-cols-12">
           <div className="md:col-span-4">

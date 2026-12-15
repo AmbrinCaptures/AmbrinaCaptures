@@ -7,6 +7,8 @@ import { clip, type MediaAsset } from "./media";
  * with that project type chosen.
  */
 export type Service = {
+  /** One of the four categories on the Capabilities page. */
+  category: "Sports & Athletics" | "Commercial & Brand" | "Post-Production" | "Portraits & Lifestyle";
   title: string;
   text: string;
   cta: string;
@@ -26,6 +28,7 @@ const photo = (file: string, alt: string): MediaAsset => ({
 
 export const services: Service[] = [
   {
+    category: "Sports & Athletics",
     title: "Highlight mixtapes",
     text: "Your best plays, cut to music and ready to send to coaches and share with everyone else.",
     cta: "Book a mixtape",
@@ -34,6 +37,7 @@ export const services: Service[] = [
     sample: "Sample: a player mixtape I shot and edited",
   },
   {
+    category: "Commercial & Brand",
     title: "Brand and team videos",
     text: "Short films and social content for brands, teams and events, shot and edited start to finish.",
     cta: "Plan a video",
@@ -42,6 +46,7 @@ export const services: Service[] = [
     sample: "Sample: Wilson game ball film I shot and edited at HoopHall West",
   },
   {
+    category: "Portraits & Lifestyle",
     title: "Family sessions",
     text: "Relaxed, happy photos of the people you love. The kind you still frame years from now.",
     cta: "Book a family session",
@@ -50,6 +55,7 @@ export const services: Service[] = [
     sample: "Family session",
   },
   {
+    category: "Portraits & Lifestyle",
     title: "Headshots",
     text: "Clean, confident headshots for your business, your team page or LinkedIn.",
     cta: "Book headshots",
@@ -58,6 +64,7 @@ export const services: Service[] = [
     sample: "Headshot session",
   },
   {
+    category: "Portraits & Lifestyle",
     title: "Portraits",
     text: "Senior, creative and personal portraits with a feeling behind them.",
     cta: "Book a portrait session",

@@ -2,7 +2,7 @@ import { credibility } from "@/content/site";
 import { Reveal } from "@/components/Reveal";
 
 /**
- * Experience, kept honest: staff roles, event coverage and direct clients
+ * Experience, kept honest: employment and internships, event coverage and direct clients
  * are shown as separate groups so no organization appears as a client
  * when it was not one.
  */

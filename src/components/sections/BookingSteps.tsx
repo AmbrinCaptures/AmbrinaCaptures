@@ -5,11 +5,11 @@ import { Reveal } from "@/components/Reveal";
 export const bookingSteps = [
   {
     title: "Tell me what you need",
-    text: "Fill out the booking form. It takes about two minutes, and “Not sure yet” is always a fine answer.",
+    text: "Start a project or book a session. It takes about two minutes, and “Not sure yet” is always a fine answer.",
   },
   {
     title: "Get a plan and a quote",
-    text: "I reply personally with ideas, a simple plan and a quote that fits your budget.",
+    text: "I reply personally with ideas and a quote. For larger projects, a proposal with scope, deliverables and schedule.",
   },
   {
     title: "The shoot",
@@ -30,9 +30,14 @@ export function BookingSteps() {
           <h2 id="booking-steps-title" className="display-md">
             From first message <span className="feel font-normal">to final frame.</span>
           </h2>
-          <Link href="/contact" className="btn-solid mt-10">
-            Book a shoot <span className="arrow" aria-hidden="true">→</span>
-          </Link>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link href="/contact?path=project" className="btn-solid">
+              Start a project <span className="arrow" aria-hidden="true">→</span>
+            </Link>
+            <Link href="/contact?path=session" className="btn-line">
+              Book a session
+            </Link>
+          </div>
         </Reveal>
         <ol className="grid gap-x-10 gap-y-12 sm:grid-cols-2 md:col-span-7 md:col-start-6">
           {bookingSteps.map((s, i) => (

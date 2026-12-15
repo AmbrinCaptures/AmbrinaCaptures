@@ -1,4 +1,4 @@
-import { inquirySchema, fieldErrors, isPhotoType, type Inquiry } from "@/lib/inquiry";
+import { inquirySchema, fieldErrors, isPhotoType, pathInfo, type Inquiry } from "@/lib/inquiry";
 import { site } from "@/content/site";
 
 /**
@@ -34,15 +34,17 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
 function emailBody(d: Inquiry) {
+  const project = d.path === "project";
   const rows: [string, string][] = [
+    ["Inquiry", pathInfo[d.path].title],
     ["Booking", d.projectType],
     ["Session length", d.sessionLength],
     ["Locations", d.locations],
     ["Group size", d.groupSize],
     ["Budget", d.budget],
-    ["Date", d.dates],
+    [project ? "Timeline" : "Date", d.dates],
     ["Location", d.location],
-    ["Team, school or brand", d.organization],
+    ["Company, team or organization", d.organization],
     ["Deliverables", d.deliverables.join(", ")],
     ["Deliverable notes", d.deliverableNotes],
     ["Name", d.name],
@@ -51,11 +53,11 @@ function emailBody(d: Inquiry) {
     ["Found via", d.discovery],
   ];
   return [
-    `New booking request from ${d.name}`,
+    `New ${project ? "project inquiry" : "session booking"} from ${d.name}`,
     "",
     ...rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`),
     "",
-    "Details:",
+    project ? "Project objectives:" : "Details:",
     d.description,
   ].join("\n");
 }
@@ -64,7 +66,7 @@ function emailBody(d: Inquiry) {
  * The confirmation the client receives. Fixed text only: nothing typed into
  * the form is repeated, so the form can't be used to send someone else a message.
  */
-function confirmationBody(photo: boolean) {
+function confirmationBody(photo: boolean, project: boolean) {
   const prep = photo
     ? [
         "",
@@ -78,13 +80,19 @@ function confirmationBody(photo: boolean) {
   return [
     "Hi,",
     "",
-    "Thank you for your booking request. I read every one personally and will reply with ideas, a plan and a quote.",
+    project
+      ? "Thank you for your project inquiry. I read every one personally and will reply with questions, ideas and next steps."
+      : "Thank you for your booking request. I read every one personally and will reply with ideas, a plan and a quote.",
     "",
     "What happens next",
     "1. I review your request and reply by email.",
-    "2. We settle the plan, the date and the quote.",
-    "3. The shoot.",
-    "4. Your photos or film, edited with care and delivered ready to share.",
+    project
+      ? "2. I send a proposal with the scope, deliverables, schedule and quote, and adjust it with you until it fits."
+      : "2. I confirm the plan, the date and the quote with you.",
+    project ? "3. Production." : "3. The shoot.",
+    project
+      ? "4. Editing and delivery, with review rounds and files ready for every channel."
+      : "4. Your photos or film, edited with care and delivered ready to share.",
     ...prep,
     "",
     "If anything changes or you have a question, just reply to this email.",
@@ -145,7 +153,7 @@ export async function POST(request: Request) {
         from,
         to: [to],
         reply_to: data.email,
-        subject: `Booking request: ${data.organization || data.name} (${data.projectType})`,
+        subject: `${data.path === "project" ? "Project inquiry" : "Session booking"}: ${data.organization || data.name} (${data.projectType})`,
         text: emailBody(data),
       }),
     });
@@ -168,7 +176,7 @@ export async function POST(request: Request) {
         to: [data.email],
         reply_to: to,
         subject: `Thanks for reaching out to ${site.name}`,
-        text: confirmationBody(isPhotoType(data.projectType)),
+        text: confirmationBody(isPhotoType(data.projectType), data.path === "project"),
       }),
     });
     if (!res.ok) throw new Error(`Resend responded ${res.status}`);
