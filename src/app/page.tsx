@@ -19,7 +19,7 @@ const seo = {
 
 export const metadata: Metadata = pageMetadata({ ...seo, absoluteTitle: true });
 
-/** The home page stays short: the promise, what I can make for you, and who I am. Everything else has its own page. */
+/** The home page stays short: the promise and the person behind it, then what I can make for you. Everything else has its own page. */
 export default function Home() {
   // The hero video waits for the browser; its poster frame is the first thing people see.
   if (media.hero.kind === "video" && media.hero.poster) preload(media.hero.poster, { as: "image", fetchPriority: "high" });
@@ -30,7 +30,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={pageSchema({ name: seo.title, description: seo.description, path: seo.path })} />
-      {/* Hero: one full-bleed drone loop, the brand promise, two paths. */}
+      {/* Hero: full-bleed drone loop, the brand promise, Ambrina's portrait, two paths. */}
       <section aria-labelledby="hero-title" className="relative flex min-h-[100svh] items-end overflow-hidden">
         <Media asset={media.hero} fill labelTop priority sizes="100vw" className="!absolute" imgClassName="object-[70%_center]" />
         <div
@@ -41,23 +41,37 @@ export default function Home() {
               "linear-gradient(90deg, rgb(12 12 12 / 0.85) 0%, rgb(12 12 12 / 0.5) 55%, rgb(12 12 12 / 0.15) 100%), linear-gradient(180deg, rgb(12 12 12 / 0.7) 0%, rgb(12 12 12 / 0.1) 25%, rgb(12 12 12 / 0.25) 55%, rgb(12 12 12 / 0.85) 100%)",
           }}
         />
-        <div className="shell relative z-10 pb-20 pt-40 md:pb-28">
-          <p className="meta rec mb-6 text-ivory/85">
-            {site.city}, {site.region} · Sports film, editing and photography
-          </p>
-          <h1 id="hero-title" className="display-xl max-w-[12ch]">
-            <LineReveal lines={["Preserving", <>how it <span className="feel font-normal">felt.</span></>]} />
-          </h1>
-          <p className="mt-8 max-w-xl text-[1.125rem] leading-relaxed text-ivory/90 md:text-[1.25rem]">
-            Videos and photos for athletes, teams, brands and families, made so you can hold on to how it felt.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <Link href="/contact" className="btn-solid">
-              Book with me <span className="arrow" aria-hidden="true">→</span>
-            </Link>
-            <Link href="#services" className="btn-line">
-              See what I offer
-            </Link>
+        <div className="shell relative z-10 grid gap-10 pb-20 pt-32 md:grid-cols-12 md:items-end md:pb-28 md:pt-40">
+          {/* The person behind the camera, first thing on the page. */}
+          <figure className="order-2 w-48 sm:w-56 md:col-span-4 md:col-start-9 md:w-full">
+            <div className="shadow-2xl shadow-black/50">
+              <Media asset={media.founderPortrait} priority sizes="(min-width: 768px) 30vw, 224px" />
+            </div>
+            <figcaption className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <span className="meta text-ivory/85">{site.founder}, founder</span>
+              <Link href="/about" className="link-arrow text-[0.9375rem]">
+                My story <span className="arrow" aria-hidden="true">→</span>
+              </Link>
+            </figcaption>
+          </figure>
+          <div className="order-1 md:col-span-7">
+            <p className="meta rec mb-6 text-ivory/85">
+              {site.city}, {site.region} · Sports film, editing and photography
+            </p>
+            <h1 id="hero-title" className="display-xl max-w-[12ch]">
+              <LineReveal lines={["Preserving", <>how it <span className="feel font-normal">felt.</span></>]} />
+            </h1>
+            <p className="mt-8 max-w-xl text-[1.125rem] leading-relaxed text-ivory/90 md:text-[1.25rem]">
+              Videos and photos for athletes, teams, brands and families, made so you can hold on to how it felt.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              <Link href="/contact" className="btn-solid">
+                Book with me <span className="arrow" aria-hidden="true">→</span>
+              </Link>
+              <Link href="#services" className="btn-line">
+                See what I offer
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -117,36 +131,6 @@ export default function Home() {
               <li key={name}>{name}</li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* A hello from the person behind the camera. */}
-      <section aria-labelledby="hello-title" className="on-ivory bg-ivory text-ink">
-        <div className="shell grid items-center gap-10 py-20 md:grid-cols-12 md:gap-12 md:py-28">
-          <div className="md:col-span-4">
-            <Media asset={media.founderPortrait} sizes="(min-width: 768px) 33vw, 100vw" />
-          </div>
-          <Reveal className="md:col-span-7 md:col-start-6">
-            <h2 id="hello-title" className="display-lg">
-              Hi, I&apos;m <span className="feel font-normal">Ambrina.</span>
-            </h2>
-            <p className="mt-6 max-w-xl text-[1.125rem] leading-relaxed">
-              I film, edit and photograph in Phoenix and wherever the work takes me: basketball first, plus families,
-              headshots and portraits. I love the big plays, but I&apos;m really there for the moments around them: the
-              huddle, the hug after the buzzer, a kid waving at the camera. Those are the shots people come back to.
-            </p>
-            <p className="mt-4 max-w-xl text-[1.125rem] leading-relaxed">
-              If you have a game, a season, a family or a story you want to remember, I&apos;d love to hear about it.
-            </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
-              <Link href="/contact" className="btn-solid">
-                Say hello <span className="arrow" aria-hidden="true">→</span>
-              </Link>
-              <Link href="/about" className="link-arrow">
-                My story <span className="arrow" aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </Reveal>
         </div>
       </section>
 
