@@ -226,3 +226,18 @@
   mask-composite: intersect;
   filter: saturate(0.78) sepia(0.12) brightness(0.92) contrast(1.04);
 }
+
+/* Home opening eyebrow: who and where, set as a small caps label so it reads as a title, not a footnote. */
+.hero-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--color-ivory);
+}
+@media (min-width: 768px) {
+  .hero-eyebrow {
+    font-size: 0.875rem;
+  }
+}

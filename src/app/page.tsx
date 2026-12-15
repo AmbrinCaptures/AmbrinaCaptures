@@ -43,11 +43,11 @@ export default function Home() {
         />
         <div className="shell relative z-10 grid gap-10 pb-20 pt-32 md:grid-cols-12 md:items-end md:pb-28 md:pt-40">
           {/* The person behind the camera, first thing on the page. */}
-          <figure className="order-2 w-48 sm:w-56 md:col-span-4 md:col-start-9 md:w-full">
-            <div className="hero-portrait">
-              <Media asset={media.founderPortrait} priority sizes="(min-width: 768px) 30vw, 224px" />
+          <figure className="order-2 w-44 justify-self-end sm:w-52 md:col-span-3 md:col-start-10 md:w-full">
+            <div className="hero-portrait md:translate-x-[min(4vw,3rem)]">
+              <Media asset={media.founderPortrait} priority sizes="(min-width: 768px) 22vw, 208px" />
             </div>
-            <figcaption className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <figcaption className="mt-4 flex flex-wrap items-baseline justify-end gap-x-4 gap-y-1 text-right">
               <span className="meta text-ivory/85">{site.founder}, founder</span>
               <Link href="/about" className="link-arrow text-[0.9375rem]">
                 My story <span className="arrow" aria-hidden="true">→</span>
@@ -55,14 +55,18 @@ export default function Home() {
             </figcaption>
           </figure>
           <div className="order-1 md:col-span-7">
-            <p className="meta rec mb-6 text-ivory/85">
-              {site.city}, {site.region} · Sports film, editing and photography
+            <p className="hero-eyebrow rec mb-7">
+              {site.city} sports videographer, editor <span className="whitespace-nowrap">and photographer</span>
             </p>
             <h1 id="hero-title" className="display-xl max-w-[12ch]">
               <LineReveal lines={["Preserving", <>how it <span className="feel font-normal">felt.</span></>]} />
             </h1>
-            <p className="mt-8 max-w-xl text-[1.125rem] leading-relaxed text-ivory/90 md:text-[1.25rem]">
-              Videos and photos for athletes, teams, brands and families, made so you can hold on to how it felt.
+            <p className="mt-8 max-w-[34rem] text-[1.25rem] font-medium leading-snug text-ivory md:text-[1.5rem]">
+              From the final buzzer to the family photo, I film, edit and photograph the moments you&apos;ll want to feel
+              again.
+            </p>
+            <p className="meta mt-4 text-ivory/80">
+              Videographer and editor with the Phoenix Suns · {credibility.recognition.replace(/\.$/, "")}
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link href="/contact" className="btn-solid">
