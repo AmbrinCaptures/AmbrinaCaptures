@@ -1,0 +1,69 @@
+import Link from "next/link";
+import { nav, site } from "@/content/site";
+import { CopyrightYears } from "./CopyrightYears";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-line">
+      <div className="shell grid gap-12 py-16 md:grid-cols-12 md:py-20">
+        <div className="md:col-span-6">
+          <p className="display-md">
+            Ambrina<span className="text-mute">Captures</span>
+          </p>
+          <p className="meta mt-5">
+            {site.city}, {site.region} · {site.availability}
+          </p>
+        </div>
+
+        <nav aria-label="Footer" className="md:col-span-3">
+          <h2 className="meta mb-4">Explore</h2>
+          <ul className="space-y-3">
+            <li>
+              <Link href="/" className="hover:text-white">
+                Home
+              </Link>
+            </li>
+            {nav.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className="hover:text-white">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="md:col-span-3">
+          <h2 className="meta mb-4">Contact</h2>
+          <ul className="space-y-3">
+            <li>
+              <a href={`mailto:${site.email}`} className="break-all hover:text-white">
+                {site.email}
+              </a>
+            </li>
+            <li>
+              <a href={site.instagram} className="hover:text-white" rel="noopener noreferrer" target="_blank">
+                Instagram {site.instagramHandle}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li>
+              <Link href="/contact" className="hover:text-white">
+                Start a Project
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div className="shell flex flex-wrap items-center justify-between gap-4 border-t border-line py-6">
+        <p className="meta">
+          © <CopyrightYears start={site.copyrightStart} /> {site.name}. Woman-owned.
+        </p>
+        <Link href="/privacy" className="meta hover:text-ivory">
+          Privacy policy
+        </Link>
+      </div>
+    </footer>
+  );
+}

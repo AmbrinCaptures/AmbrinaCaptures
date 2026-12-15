@@ -1,21 +1,125 @@
-# Ambrina Captures website
+# AmbrinaCaptures
 
-The site for [ambrinacaptures.com](https://ambrinacaptures.com): plain HTML and CSS, no build step.
+The website for AmbrinaCaptures, a woman-owned creative production company in Phoenix, Arizona:
+sports filmmaking, editing, photography and storytelling.
 
-- `index.html`: all the page content
-- `styles.css`: colors, fonts and layout
-- `images/`: photos used on the site
+Built with Next.js (App Router), TypeScript, Tailwind CSS and Motion. Hosted on Vercel.
 
-## Common edits
+## Run it locally
 
-- **Prices:** search `index.html` for `$[PRICE]`.
-- **Booking link:** every "Book" button points to `https://ig.me/m/ambrinacaptures` (an Instagram DM). Replace it with your Pixieset contact form or scheduling link.
-- **Photos:** put the file in `images/`, then swap a placeholder box for an image:
-  ```html
-  <div class="media-slot ratio-45"><img src="images/your-photo.jpg" alt="What the photo shows"></div>
-  ```
-- **Videos:** paste the Vimeo or YouTube embed iframe inside a `media-slot` box in place of the `<span>` label.
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build (run before pushing)
+npm run lint
+```
 
-## Hosting
+## Where to edit things
 
-Connect this repository to Vercel or Netlify (free plan). Use no build command and `/` as the output folder. Then point the ambrinacaptures.com domain to it in the host's domain settings.
+Everything you'd normally change lives in `src/content/`. You shouldn't need to touch the page files.
+
+| File | What it controls |
+| --- | --- |
+| `src/content/site.ts` | Contact email, Instagram, location, navigation, brand lines, the philosophy quote, and the "Trusted inside the game" credibility list |
+| `src/content/projects.ts` | Every project on the Work page and home page, and each case study |
+| `src/content/capabilities.ts` | The four capabilities and the Creative Partnerships roles |
+| `src/content/media.ts` | Showreel, founder portraits and the manifesto image |
+| `src/lib/inquiry.ts` | Inquiry form options (project types, budget ranges, deliverables, how they found you) |
+
+### Projects and case studies
+
+Each project has a `relationship` so the site never implies the wrong thing about who hired whom:
+
+- **Staff role**: work done as part of an organization's team (Suns, Mercury, GCU).
+- **Event coverage**: filming at an event.
+- **Independent client**: commissioned directly by AmbrinaCaptures.
+- **Original production**: your own film or project.
+
+Only use **Independent client** when the organization hired AmbrinaCaptures directly.
+
+A case study page is built from `caseStudy` in `projects.ts`:
+
+- `status: "draft"` means the page exists at `/work/<slug>` so you can preview it, but it is hidden from search engines,
+  not linked anywhere, and shows "Content needed" boxes where copy is missing.
+- Change it to `status: "published"` once the overview, challenge, approach and media are filled in.
+  It then appears on the Work page, the home page, and the sitemap.
+- `results` only show when `verified: true`. Only mark a result verified if you can point to a source
+  (analytics, a client email, a public post). Add the source in `source`.
+- For video deliverables, add `embed: { provider: "vimeo", id: "123456789" }` (or `"youtube"`).
+
+To hide a project entirely, set `published: false`.
+
+## Replacing placeholders (asset checklist)
+
+Any image or video without a `src` shows a labeled placeholder with its recommended size. To replace one:
+put the file in `public/media/`, set `src: "/media/file-name.jpg"`, and set `width` and `height` to the file's real pixel size.
+Export JPG at about 80% quality. The site resizes and converts images automatically.
+
+| Asset | Where | Size | Notes |
+| --- | --- | --- | --- |
+| Showreel loop | `media.heroReel` | 1920×1080 MP4 (H.264), under 8 MB, 20–40 s, no audio | Plus a 1920×1080 `poster` JPG |
+| Founder portrait | `media.founderPortrait` | 1600×2000 (4:5) | Currently your courtside photo at low resolution. Replace with an editorial portrait |
+| Founder at work | `media.founderAtWork` | 1600×2000 (4:5) | Behind the camera, on the sideline, editing |
+| Manifesto image | `media.manifestoStill` | 2400×1350 (16:9) | A quiet, human frame: an embrace, an empty gym, a parent in the stands |
+| Project covers | each project's `cover` | 2400×1350 (16:9), or 1600×2000 (4:5) where it says portrait | Strongest single frame from the project |
+| Case study openers | `caseStudy.hero` | 2560×1440 (16:9) image or video | Full-screen opening |
+| Behind the scenes | `caseStudy.bts` | 1600×1200 (4:3) | Two or three per case study |
+| Deliverables | `caseStudy.deliverables` | Vimeo/YouTube embeds or images | Final films and photos |
+
+Before you add footage or photos from the Suns, Mercury, GCU, Nike EYBL, Section 7, HoopHall West or the Pro Bowl,
+confirm you have permission to show it in your portfolio. Do not add team or league logos unless you have written permission.
+
+The social share image (the preview when the link is posted) is generated automatically from `src/app/opengraph-image.tsx`.
+
+## Facts to confirm before launch
+
+These are written from your résumé and our conversations. Please check each one:
+
+- [ ] **About page loss story** (`src/app/about/page.tsx`): the paragraph about losing someone close is a draft
+      placeholder in your voice. Rewrite it in your own words, or remove it.
+- [ ] Suns and Mercury: title ("Video content editor") and whether you want years shown.
+- [ ] GCU: "18 NCAA Division I programs" and the years.
+- [ ] HoopHall West and Pro Bowl: your role and the year.
+- [ ] Mountain Ridge Flag Football: the +35% camp enrollment and +60% following figures are hidden until you have a source.
+- [ ] "Work featured on ESPN and SportsCenter": keep only if you can point to the clips.
+- [ ] WNBA trainers: keep as a general description or name them (with their OK).
+- [ ] Public email: the site shows ambrinaphoto@gmail.com. Change `site.email` if you'd prefer a business address
+      such as hello@ambrinacaptures.com.
+- [ ] Privacy policy (`src/app/privacy/page.tsx`): it names Vercel and Resend. Update it if you use different services.
+
+## Deploying to Vercel
+
+1. Sign in at vercel.com with GitHub and choose **Add New > Project**.
+2. Import `AmbrinCaptures/AmbrinaCaptures`. Vercel detects Next.js; keep the defaults.
+3. Deploy. Every branch and pull request gets its own preview link, so you can review changes before they go live.
+
+### Turn on the inquiry form
+
+Until this is done, the form validates entries but tells visitors to email you instead. It never pretends to send.
+
+1. Create a free account at resend.com.
+2. In Resend, add and verify the domain `ambrinacaptures.com` (it gives you DNS records to add at your domain registrar).
+3. Create an API key.
+4. In Vercel, open **Project > Settings > Environment Variables** and add:
+   - `RESEND_API_KEY`: the key from step 3
+   - `INQUIRY_TO_EMAIL`: where inquiries should arrive
+   - `INQUIRY_FROM_EMAIL`: for example `AmbrinaCaptures <inquiries@ambrinacaptures.com>`
+5. Redeploy, then send yourself a test inquiry.
+
+Spam protection is built in: a hidden honeypot field, a minimum time to fill the form, and a per-connection rate limit.
+
+### Point ambrinacaptures.com at the new site
+
+The domain currently points to Pixieset.
+
+1. In Vercel, open **Project > Settings > Domains** and add `ambrinacaptures.com` and `www.ambrinacaptures.com`.
+2. Vercel shows the DNS records to set. Add them at the registrar where you bought the domain.
+3. If you still want Pixieset for client galleries, point a subdomain such as `galleries.ambrinacaptures.com` at Pixieset
+   (Pixieset's custom domain settings explain how), and link to it from the site.
+4. Once DNS updates (minutes to a few hours), the new site is live.
+
+### After launch
+
+- Submit `https://ambrinacaptures.com/sitemap.xml` in Google Search Console.
+- Update the link in your Instagram bio.
+- When you change a lot of content, update the date in `src/app/sitemap.ts`.

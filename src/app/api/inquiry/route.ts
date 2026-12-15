@@ -1,0 +1,119 @@
+import { inquirySchema, fieldErrors, type Inquiry } from "@/lib/inquiry";
+import { site } from "@/content/site";
+
+/**
+ * Project inquiry endpoint.
+ *
+ * Sends the inquiry by email through Resend (free tier) when these
+ * environment variables are set in Vercel:
+ *   RESEND_API_KEY      API key from resend.com
+ *   INQUIRY_TO_EMAIL    where inquiries should arrive
+ *   INQUIRY_FROM_EMAIL  a sender on a domain verified in Resend,
+ *                       e.g. "AmbrinaCaptures <inquiries@ambrinacaptures.com>"
+ * Without them the endpoint answers 503 and the form tells the visitor to
+ * email directly. It never pretends a message was sent.
+ */
+
+const MIN_FILL_MS = 3000; // faster than this is almost certainly a bot
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+
+// Best-effort rate limit. On serverless hosting each instance keeps its own
+// memory, so this slows down abuse rather than guaranteeing a hard cap.
+const hits = new Map<string, number[]>();
+function rateLimited(ip: string, now: number) {
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear();
+  return recent.length > MAX_PER_WINDOW;
+}
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+
+function emailBody(d: Inquiry) {
+  return [
+    `New project inquiry from ${d.name}`,
+    "",
+    `Name: ${d.name}`,
+    `Organization: ${d.organization}`,
+    `Email: ${d.email}`,
+    `Project type: ${d.projectType}`,
+    `Budget: ${d.budget}`,
+    `Dates: ${d.dates || "Not given"}`,
+    `Location: ${d.location}`,
+    `Deliverables: ${d.deliverables.length ? d.deliverables.join(", ") : "Not given"}`,
+    `Deliverable notes: ${d.deliverableNotes || "None"}`,
+    `Found us via: ${d.discovery}`,
+    "",
+    "Project description:",
+    d.description,
+  ].join("\n");
+}
+
+export async function POST(request: Request) {
+  const now = Date.now();
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+
+  if (rateLimited(ip, now)) {
+    return json({ ok: false, error: "rate_limited", message: "Too many inquiries from this connection. Please try again later." }, 429);
+  }
+
+  let raw: unknown;
+  try {
+    raw = await request.json();
+  } catch {
+    return json({ ok: false, error: "bad_request", message: "The form could not be read. Please try again." }, 400);
+  }
+
+  const parsed = inquirySchema.safeParse(raw);
+  if (!parsed.success) {
+    // A filled honeypot shows up here as a "website" error: answer vaguely.
+    const errors = fieldErrors(parsed.error);
+    if (errors.website) return json({ ok: false, error: "rejected", message: "This inquiry could not be accepted." }, 400);
+    return json({ ok: false, error: "invalid", errors, message: "Please check the highlighted fields." }, 422);
+  }
+
+  const data = parsed.data;
+  if (now - data.startedAt < MIN_FILL_MS) {
+    return json({ ok: false, error: "rejected", message: "This inquiry could not be accepted. Please try again." }, 400);
+  }
+
+  const key = process.env.RESEND_API_KEY;
+  const to = process.env.INQUIRY_TO_EMAIL;
+  const from = process.env.INQUIRY_FROM_EMAIL;
+  if (!key || !to || !from) {
+    return json(
+      {
+        ok: false,
+        error: "not_configured",
+        message: `Online inquiries aren't switched on yet. Please email ${site.email} and include the details below.`,
+      },
+      503,
+    );
+  }
+
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from,
+        to: [to],
+        reply_to: data.email,
+        subject: `Project inquiry: ${data.organization} (${data.projectType})`,
+        text: emailBody(data),
+      }),
+    });
+    if (!res.ok) throw new Error(`Resend responded ${res.status}`);
+  } catch (err) {
+    console.error("Inquiry email failed", err);
+    return json(
+      { ok: false, error: "send_failed", message: `Your inquiry could not be sent. Please email ${site.email} directly.` },
+      502,
+    );
+  }
+
+  return json({ ok: true });
+}

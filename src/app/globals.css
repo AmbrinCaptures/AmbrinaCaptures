@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+/* ==========================================================
+   AmbrinaCaptures design system
+   Performance (near-black, ivory, motion) → Memory (ivory ground, serif, stillness)
+   ========================================================== */
+
+@theme {
+  --color-ink: #0c0c0c;
+  --color-surface: #171717;
+  --color-surface-2: #1f1f1e;
+  --color-line: #2c2c2a;
+  --color-ivory: #f2efe8;
+  --color-ivory-2: #e7e3da;
+  --color-mute: #858580; /* on ink: 5.3:1 */
+  --color-mute-ink: #5c5b56; /* on ivory: 6.1:1 */
+  --color-signal: #d7261e; /* record light: marks only, never body text */
+
+  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-geist), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
+
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.4;
+
+  --ease-film: cubic-bezier(0.22, 0.7, 0.16, 1);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ink text-ivory font-sans antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  ::selection {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ivory);
+    outline-offset: 3px;
+  }
+  .on-ivory :focus-visible {
+    outline-color: var(--color-ink);
+  }
+}
+
+@layer components {
+  /* Oversized editorial display type: Archivo, widened. */
+  .display {
+    font-family: var(--font-display);
+    font-stretch: 118%;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+  .display-xl,
+  .display-lg,
+  .display-md,
+  .display-sm {
+    font-family: var(--font-display);
+    font-stretch: 118%;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+  }
+  .display-xl {
+    font-size: clamp(3.25rem, 9.2vw, 9.5rem);
+  }
+  .display-lg {
+    font-size: clamp(2.6rem, 6.2vw, 6.25rem);
+  }
+  .display-md {
+    font-size: clamp(2rem, 3.8vw, 3.75rem);
+    line-height: 0.98;
+  }
+  .display-sm {
+    font-size: clamp(1.5rem, 2.2vw, 2.125rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  /* The serif: reserved for emotional emphasis. */
+  .feel {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-stretch: normal;
+    letter-spacing: -0.01em;
+  }
+  .meta {
+    font-size: var(--text-meta);
+    line-height: 1.4;
+    color: var(--color-mute);
+    font-variant-numeric: tabular-nums;
+  }
+  .on-ivory .meta {
+    color: var(--color-mute-ink);
+  }
+  .rec::before {
+    content: "";
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.6rem;
+    border-radius: 999px;
+    background: var(--color-signal);
+    vertical-align: 0.08em;
+  }
+  .shell {
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12;
+  }
+  .rule {
+    @apply border-t border-line;
+  }
+  .on-ivory .rule {
+    border-color: rgb(12 12 12 / 0.16);
+  }
+
+  /* Buttons: square, quiet, decisive. */
+  .btn,
+  .btn-solid,
+  .btn-line {
+    @apply inline-flex min-h-12 items-center justify-center gap-3 px-6 text-[0.9375rem] font-medium transition-colors duration-300;
+  }
+  .btn-solid {
+    @apply bg-ivory text-ink hover:bg-white;
+  }
+  .btn-line {
+    @apply border border-ivory/40 text-ivory hover:border-ivory;
+  }
+  .on-ivory .btn-solid {
+    @apply bg-ink text-ivory hover:bg-black;
+  }
+  .btn .arrow,
+  .btn-solid .arrow,
+  .btn-line .arrow,
+  .link-arrow .arrow {
+    transition: transform 0.35s var(--ease-film);
+  }
+  .btn:hover .arrow,
+  .btn-solid:hover .arrow,
+  .btn-line:hover .arrow,
+  .link-arrow:hover .arrow {
+    transform: translateX(4px);
+  }
+  .link-arrow {
+    @apply inline-flex items-center gap-2 border-b border-current pb-1 text-[0.9375rem] font-medium;
+  }
+
+  /* Form controls */
+  .field-label {
+    @apply mb-2 block text-[0.9375rem] font-medium;
+  }
+  .field {
+    @apply block min-h-12 w-full border border-line bg-surface px-4 py-3 text-base text-ivory transition-colors placeholder:text-mute focus:border-ivory focus:outline-none;
+  }
+  .field[aria-invalid="true"] {
+    border-color: #ff6b5f;
+  }
+  .field-error {
+    @apply mt-2 text-[0.875rem] text-[#ff8a80];
+  }
+}
+
+/* Film grain: a fixed, very light noise layer. Static when motion is reduced. */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(5) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, 3%); }
+  80% { transform: translate(3%, -1%); }
+}
+
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(200%); }
+}
+
+/* Placeholder media surface */
+.placeholder {
+  background:
+    repeating-linear-gradient(135deg, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 14px),
+    var(--color-surface);
+}
+.on-ivory .placeholder {
+  background:
+    repeating-linear-gradient(135deg, rgb(12 12 12 / 0.05) 0 1px, transparent 1px 14px),
+    var(--color-ivory-2);
+  color: var(--color-ink);
+}
+
+/* Memory treatment: quieter, warmer imagery */
+.memory-image {
+  filter: grayscale(0.35) sepia(0.12) contrast(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
