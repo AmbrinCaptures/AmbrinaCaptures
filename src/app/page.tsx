@@ -32,7 +32,7 @@ export default function Home() {
       <JsonLd data={pageSchema({ name: seo.title, description: seo.description, path: seo.path })} />
       {/* Hero: full-bleed drone loop, the brand promise, Ambrina's portrait, two paths. */}
       <section aria-labelledby="hero-title" className="relative flex min-h-[100svh] items-end overflow-hidden">
-        <Media asset={media.hero} fill labelTop priority sizes="100vw" className="!absolute" imgClassName="object-[70%_center]" />
+        <Media asset={media.hero} fill labelTop priority sizes="100vw" className="!absolute" imgClassName="object-[70%_center] md:origin-left md:scale-[1.18] md:object-left" />
         <div
           aria-hidden="true"
           className="absolute inset-0"

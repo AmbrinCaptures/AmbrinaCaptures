@@ -8,7 +8,7 @@ export function Footer() {
       <div className="shell grid gap-12 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-6">
           <p className="display-md">
-            Ambrina<span className="text-mute">Captures</span>
+            AmbrinaCaptures
           </p>
           <p className="meta mt-5">
             {site.city}, {site.region} · {site.availability}

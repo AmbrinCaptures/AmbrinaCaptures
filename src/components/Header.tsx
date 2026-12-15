@@ -55,7 +55,7 @@ export function Header() {
     >
       <div className="shell flex h-16 items-center justify-between gap-6 sm:h-20">
         <Link href="/" className="display text-[1.15rem] tracking-[-0.02em] sm:text-[1.3rem]" aria-label={`${site.name}, home`}>
-          Ambrina<span className="text-mute">Captures</span>
+          AmbrinaCaptures
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-9 md:flex">
