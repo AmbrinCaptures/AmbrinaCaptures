@@ -31,7 +31,7 @@ export const services: Service[] = [
     cta: "Book a mixtape",
     type: "mixtape",
     media: clip("mixtape-loop", "A girls' basketball player driving to the basket in a highlight edit", 540, 960),
-    sample: "Sample: player edit from the Nike EYBL Girls circuit",
+    sample: "Sample: a player mixtape I shot and edited",
   },
   {
     title: "Brand and team videos",
@@ -39,7 +39,7 @@ export const services: Service[] = [
     cta: "Plan a video",
     type: "brand",
     media: clip("wilson-loop", "High school basketball players handling a Wilson ball during a game", 540, 960),
-    sample: "Sample: made for Wilson Basketball at the HoopHall Classic",
+    sample: "Sample: Wilson game ball film I shot and edited at HoopHall West",
   },
   {
     title: "Family sessions",

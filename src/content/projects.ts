@@ -43,6 +43,8 @@ export type CaseStudy = {
   responsibilities: string[];
   challenge?: string;
   approach?: string;
+  /** How the role grew over the years, oldest first. */
+  progression?: { year: string; role: string }[];
   deliverables: Deliverable[];
   bts: ImageAsset[];
   results: Result[];
@@ -90,19 +92,19 @@ export const projects: Project[] = [
     title: "Nike EYBL Girls",
     organization: "Nike EYBL Girls circuit",
     relationship: "Event coverage",
-    disciplines: ["Sports storytelling", "Editing"],
+    disciplines: ["Sports storytelling", "Campaigns & branded content", "Editing"],
     role: "Videographer and editor",
     year: "2025",
     location: "National",
     summary:
-      "Traveling the circuit to film elite girls' basketball, with short-form social content and game coverage delivered the same day.",
+      "Traveling the Nike EYBL Girls circuit, focused on player mixtapes and content for the Dick's Sporting Goods sponsorship.",
     featured: 3,
     published: true,
     caseStudy: {
       status: "draft",
       hero: heroFor("Nike EYBL Girls"),
-      scope: ["Game coverage", "Same-day short-form social content"],
-      responsibilities: ["Filming on site", "Editing", "Same-day delivery across a multi-city schedule"],
+      scope: ["Player mixtapes", "Dick's Sporting Goods sponsorship content"],
+      responsibilities: ["Filming on site", "Editing"],
       deliverables: [{ title: "Featured edit" }, { title: "Social cutdowns" }],
       bts: bts("Nike EYBL Girls", 3),
       results: [],
@@ -190,10 +192,11 @@ export const projects: Project[] = [
     organization: "Section 7 high school basketball showcase",
     relationship: "Event coverage",
     disciplines: ["Sports storytelling", "Editing"],
-    role: "Lead videographer and editor",
-    year: "2024",
+    role: "Intern to lead videographer and editor",
+    year: "2024–2026",
     location: "Arizona",
-    summary: "Same-day daily recaps from an elite high school basketball showcase, distributed through a local news station.",
+    summary:
+      "Same-day highlights and daily recaps from an elite high school basketball showcase, where I grew from intern to lead videographer and editor.",
     cover: clip("section7-loop", "High school basketball game at the Section 7 showcase", 960, 540),
     featured: 2,
     published: true,
@@ -201,13 +204,18 @@ export const projects: Project[] = [
       status: "published",
       hero: clip("section7-hero-loop", "Players running the floor during a Section 7 showcase game", 1600, 900),
       overview:
-        "Section 7 is a multi-day showcase for elite high school basketball. As lead videographer and editor, I filmed the games each day and turned them into a recap the same day, shared through a local news station, so players, families and fans could relive it that night.",
+        "Section 7 is a multi-day showcase for elite high school basketball, and I've grown with it: intern in 2024, videographer in 2025, and lead videographer and editor in 2026. As lead, I turned around same-day highlights while the games were still being played, along with daily recaps that showcased every part of the event: the games, the benches, the crowd and the moments in between. The recaps were shared through a local news station, so players, families and fans could relive each day that night.",
       challenge:
         "Games all day and a finished recap due the same day. There is no second take on a big play, and no extra day to edit.",
       approach:
         "I filmed with the edit in mind: wide enough to follow the play, close enough to catch the bench and the crowd reacting. Then I cut each day down to its biggest moments and the emotion around them, so the recap felt like being in the gym.",
-      scope: ["Daily game coverage", "Same-day recap films"],
-      responsibilities: ["Lead videography", "Editing", "Same-day delivery"],
+      scope: ["Same-day highlights", "Daily recap films", "Full event coverage"],
+      responsibilities: ["Lead videography (2026)", "Editing", "Same-day delivery"],
+      progression: [
+        { year: "2024", role: "Intern" },
+        { year: "2025", role: "Videographer" },
+        { year: "2026", role: "Lead videographer and editor" },
+      ],
       deliverables: [{ title: "Showcase recap (sound on)", asset: media.section7Recap }],
       bts: [],
       results: [],

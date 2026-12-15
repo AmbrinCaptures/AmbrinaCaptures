@@ -64,8 +64,8 @@ export const credibility = {
     title: "Event coverage",
     note: "National and regional events filmed on site.",
     items: [
-      { name: "Nike EYBL Girls", detail: "Videography and same-day editing" },
-      { name: "Section 7", detail: "Lead videographer and editor, including daily recaps" },
+      { name: "Nike EYBL Girls", detail: "Player mixtapes and Dick's Sporting Goods sponsorship content" },
+      { name: "Section 7", detail: "Intern in 2024, videographer in 2025, lead videographer and editor in 2026" },
       { name: "HoopHall West", detail: "Lead videographer and editor, January 2026" },
       { name: "Pro Bowl", detail: "Videography focused on crowd emotion, December 2025" },
     ],

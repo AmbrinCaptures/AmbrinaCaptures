@@ -140,6 +140,19 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
                 ))}
               </ul>
             </div>
+            {cs.progression?.length ? (
+              <div>
+                <h2 className="meta mb-3">How my role grew</h2>
+                <ol className="space-y-2">
+                  {cs.progression.map((r) => (
+                    <li key={r.year} className="flex gap-4">
+                      <span className="meta w-10 shrink-0 pt-0.5 tabular-nums">{r.year}</span>
+                      <span>{r.role}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : null}
           </Reveal>
         </div>
       </section>

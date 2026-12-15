@@ -27,8 +27,8 @@ export function BookingSteps() {
       <div className="grid gap-12 md:grid-cols-12">
         <Reveal className="md:col-span-4">
           <p className="meta rec mb-5">How booking works</p>
-          <h2 id="booking-steps-title" className="display-lg">
-            Simple from <span className="feel font-normal">hello.</span>
+          <h2 id="booking-steps-title" className="display-md">
+            From first message <span className="feel font-normal">to final frame.</span>
           </h2>
           <Link href="/contact" className="btn-solid mt-10">
             Book a shoot <span className="arrow" aria-hidden="true">→</span>

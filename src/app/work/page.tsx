@@ -13,7 +13,7 @@ import { JsonLd } from "@/components/JsonLd";
 const seo = {
   title: "Sports Video & Photography Portfolio",
   description:
-    "Basketball films, game recaps, event coverage and sports photography by Phoenix sports videographer Ambrina Zahara, including work with the Phoenix Suns, GCU Athletics and Nike EYBL Girls.",
+    "Basketball films, game recaps, event coverage and sports photography by Phoenix sports videographer Ambrina Zahara, including work with Nike EYBL Girls, the Phoenix Suns and GCU Athletics.",
   path: "/work",
 };
 

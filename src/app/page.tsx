@@ -24,7 +24,9 @@ export const metadata: Metadata = pageMetadata({ ...seo, absoluteTitle: true });
 export default function Home() {
   // The hero video waits for the browser; its poster frame is the first thing people see.
   if (media.hero.kind === "video" && media.hero.poster) preload(media.hero.poster, { as: "image", fetchPriority: "high" });
-  const experience = [...credibility.staff.items, ...credibility.events.items].map((i) =>
+  // Nike EYBL leads the list; the rest follow in the order About shows them.
+  const all = [...credibility.staff.items, ...credibility.events.items];
+  const experience = [...all.filter((i) => i.name === "Nike EYBL Girls"), ...all.filter((i) => i.name !== "Nike EYBL Girls")].map((i) =>
     i.name === "Grand Canyon University Athletics" ? "GCU Athletics" : i.name,
   );
 
