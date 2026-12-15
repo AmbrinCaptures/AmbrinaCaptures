@@ -78,13 +78,13 @@ These are written from your résumé and our conversations. Please check each on
 
 - [x] About page story: your own words, lightly edited.
 - [x] Phoenix Suns: videographer and editor (Mercury removed). No years shown.
-- [ ] GCU: 2025–2026 confirmed. Still check "18 NCAA Division I programs".
-- [ ] HoopHall West: your role and the year. Pro Bowl: videographer, crowd emotion (year still open).
+- [x] GCU: 2025–2026, all 18 NCAA Division I programs.
+- [x] HoopHall West: lead videographer and editor, January 2026. Pro Bowl: videographer, crowd emotion, December 2025.
 - [ ] Mountain Ridge Flag Football: the +35% camp enrollment and +60% following figures are hidden until you have a source.
 - [x] "Work featured on ESPN and SportsCenter": confirmed.
 - [x] Elijah Knox (WNBA trainer, now a high school coach): named on the site.
 - [x] Public email: ambrinaphoto@gmail.com stays.
-- [ ] Section 7: the recap shows a 2025 champions banner; the site says 2024.
+- [ ] Section 7: lead videographer and editor (confirmed). Year: the recap shows a 2025 champions banner; the site says 2024.
 - [ ] Privacy policy (`src/app/privacy/page.tsx`): it names Netlify and Resend. Update it if you use different services.
 
 ## Deploying to Netlify

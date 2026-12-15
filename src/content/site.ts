@@ -56,7 +56,7 @@ export const credibility = {
       { name: "Phoenix Suns", detail: "Videography and editing" },
       {
         name: "Grand Canyon University Athletics",
-        detail: "Videography and editing across 18 NCAA Division I programs, including men's basketball, 2025–2026",
+        detail: "Videography and editing across all 18 NCAA Division I programs, including men's basketball, 2025–2026",
       },
     ],
   },
@@ -65,9 +65,9 @@ export const credibility = {
     note: "National and regional events filmed on site.",
     items: [
       { name: "Nike EYBL Girls", detail: "Videography and same-day editing" },
-      { name: "Section 7", detail: "Videography and daily recaps" },
-      { name: "HoopHall West", detail: "Highlights and game footage" },
-      { name: "Pro Bowl", detail: "Videography focused on crowd emotion" },
+      { name: "Section 7", detail: "Lead videographer and editor, including daily recaps" },
+      { name: "HoopHall West", detail: "Lead videographer and editor, January 2026" },
+      { name: "Pro Bowl", detail: "Videography focused on crowd emotion, December 2025" },
     ],
   },
   clients: {
