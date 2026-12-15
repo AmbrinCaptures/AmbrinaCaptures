@@ -60,11 +60,11 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
           const Row = (
             <div className="grid gap-5 py-7 md:grid-cols-12 md:items-baseline md:gap-8 md:py-9">
               {p.cover ? (
-                <div className="md:hidden">
+                <div className={`md:hidden ${p.cover.height > p.cover.width ? "max-w-[60%]" : ""}`}>
                   <Media asset={p.cover} sizes="100vw" />
                 </div>
               ) : null}
-              <h2 className="display-md transition-colors md:col-span-6 md:text-ivory/80 md:group-hover:text-ivory">{p.title}</h2>
+              <h2 className="display-md transition-[color,translate] duration-500 md:col-span-6 md:text-ivory/80 md:group-hover:translate-x-2 md:group-hover:text-ivory">{p.title}</h2>
               <p className="text-[0.9375rem] md:col-span-3">
                 {p.organization}
                 <span className="meta block">{p.relationship}</span>
@@ -113,7 +113,11 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
                 transition={{ duration: 0.45, ease: [0.22, 0.7, 0.16, 1] }}
                 className="shadow-2xl shadow-black/60"
               >
-                {hover.cover ? <Media asset={hover.cover} sizes="340px" /> : null}
+                {hover.cover ? (
+                  <div className={hover.cover.height > hover.cover.width ? "mx-auto w-2/3" : undefined}>
+                    <Media asset={hover.cover} sizes="340px" />
+                  </div>
+                ) : null}
                 <p className="meta bg-ink/90 px-3 py-2">{hover.summary}</p>
               </motion.div>
             ) : null}

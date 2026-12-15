@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata, pageSchema } from "@/lib/seo";
 import { LineReveal, Reveal } from "@/components/Reveal";
 import { ClosingCta } from "@/components/sections/ClosingCta";
+import { BookingSteps } from "@/components/sections/BookingSteps";
 import { Media } from "@/components/Media";
 import { media } from "@/content/media";
 import { credibility, site } from "@/content/site";
@@ -94,9 +95,9 @@ export default function Home() {
         </Reveal>
         <ul className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => (
-            <Reveal as="li" key={s.title} delay={(i % 3) * 0.08} className="flex flex-col">
+            <Reveal as="li" key={s.title} delay={(i % 3) * 0.08} className="group flex flex-col">
               <div className="relative aspect-[4/5] overflow-hidden bg-surface">
-                <Media asset={s.media} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
+                <Media asset={s.media} fill className="zoom-on-hover" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" />
               </div>
               <h3 className="display-sm mt-6">{s.title}</h3>
               <p className="mt-3 text-[1rem] leading-relaxed text-ivory/85">{s.text}</p>
@@ -138,6 +139,8 @@ export default function Home() {
           </ul>
         </div>
       </section>
+
+      <BookingSteps />
 
       <ClosingCta />
     </>

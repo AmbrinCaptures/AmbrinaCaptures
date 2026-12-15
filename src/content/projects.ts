@@ -1,4 +1,4 @@
-import { clip, sizes, type ImageAsset, type MediaAsset } from "./media";
+import { clip, media, sizes, type ImageAsset, type MediaAsset } from "./media";
 
 /**
  * Portfolio content.
@@ -197,6 +197,21 @@ export const projects: Project[] = [
     cover: clip("section7-loop", "High school basketball game at the Section 7 showcase", 960, 540),
     featured: 2,
     published: true,
+    caseStudy: {
+      status: "published",
+      hero: clip("section7-hero-loop", "Players running the floor during a Section 7 showcase game", 1600, 900),
+      overview:
+        "Section 7 is a multi-day showcase for elite high school basketball. As lead videographer and editor, I filmed the games each day and turned them into a recap the same day, shared through a local news station, so players, families and fans could relive it that night.",
+      challenge:
+        "Games all day and a finished recap due the same day. There is no second take on a big play, and no extra day to edit.",
+      approach:
+        "I filmed with the edit in mind: wide enough to follow the play, close enough to catch the bench and the crowd reacting. Then I cut each day down to its biggest moments and the emotion around them, so the recap felt like being in the gym.",
+      scope: ["Daily game coverage", "Same-day recap films"],
+      responsibilities: ["Lead videography", "Editing", "Same-day delivery"],
+      deliverables: [{ title: "Showcase recap (sound on)", asset: media.section7Recap }],
+      bts: [],
+      results: [],
+    },
   },
   {
     slug: "hoophall-west",
@@ -207,7 +222,35 @@ export const projects: Project[] = [
     role: "Lead videographer and editor",
     year: "2026",
     summary: "Highlights and game footage from elite basketball competition, filmed and edited for the event's media team.",
+    cover: clip("wilson-loop", "A high school player handling a Wilson basketball during a game", 540, 960),
     published: true,
+    caseStudy: {
+      status: "published",
+      hero: clip("hoophall-hero-loop", "A high school player rising for a jump shot at HoopHall West", 1600, 900),
+      overview:
+        "At HoopHall West in January 2026 I was the lead videographer and editor, filming games and turning them into highlights for the event's media team. That included a short vertical film built around the Wilson game ball.",
+      challenge:
+        "Back-to-back games with some of the best high school players in the country, and one chance to catch each moment as it happens.",
+      approach:
+        "For the Wilson film I stayed close to the ball: the grip, the handle, the net. Short, rhythmic cuts timed to the sound of the game, framed for a phone screen.",
+      scope: ["Game coverage", "Highlights", "Vertical film for social"],
+      responsibilities: ["Lead videography", "Editing"],
+      deliverables: [
+        {
+          title: "Wilson game ball film (sound on)",
+          asset: {
+            kind: "video",
+            src: "/media/video/wilson-film.mp4",
+            poster: "/media/video/wilson-film.jpg",
+            alt: "Vertical film of high school players with the Wilson game ball at HoopHall West",
+            width: 720,
+            height: 1280,
+          },
+        },
+      ],
+      bts: [],
+      results: [],
+    },
   },
   {
     slug: "pro-bowl",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { InquiryForm } from "@/components/InquiryForm";
+import { BookingStepsCompact } from "@/components/sections/BookingSteps";
 import { LineReveal } from "@/components/Reveal";
 import { pageMetadata, pageSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -49,6 +50,7 @@ export default function ContactPage() {
             <dd className="mt-1">Phoenix, Arizona. Available worldwide.</dd>
           </div>
         </dl>
+        <BookingStepsCompact />
       </div>
       <div className="md:col-span-7 md:col-start-6">
         <InquiryForm />

@@ -217,7 +217,7 @@ export function InquiryForm() {
         <p className="meta rec mb-5">Inquiry received</p>
         <h2 className="display-md">Thank you. I&apos;ll be in touch.</h2>
         <p className="mt-6 max-w-lg text-ivory/85">
-          I read every inquiry personally and will reply with next steps. If your project is time sensitive, you can
+          I read every request personally and will reply with next steps. A confirmation is on its way to your inbox with what happens next. If your project is time sensitive, you can
           also email <a className="underline underline-offset-4" href={`mailto:${site.email}`}>{site.email}</a>.
         </p>
       </div>

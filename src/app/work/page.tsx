@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { publishedProjects } from "@/content/projects";
 import { WorkIndex } from "@/components/WorkIndex";
 import { LineReveal } from "@/components/Reveal";
@@ -41,7 +42,9 @@ export default function WorkPage() {
               <h2 id="film-title" className="display-sm">
                 Section 7 showcase recap
               </h2>
-              <p className="meta">Event coverage</p>
+              <Link href="/work/section-7" className="link-arrow text-[0.9375rem]">
+                Read the case study <span className="arrow" aria-hidden="true">→</span>
+              </Link>
             </figcaption>
           </figure>
         </Reveal>

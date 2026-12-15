@@ -265,3 +265,25 @@
   outline: 2px solid var(--color-ivory);
   outline-offset: 2px;
 }
+
+/* Finishing touches: balanced headlines, no lonely last words in paragraphs, gentle image hovers. */
+.display-xl,
+.display-lg,
+.display-md,
+.display-sm {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+.zoom-on-hover {
+  transition: transform 0.9s cubic-bezier(0.22, 0.7, 0.16, 1);
+}
+.group:hover .zoom-on-hover {
+  transform: scale(1.03);
+}
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .zoom-on-hover {
+    transform: none;
+  }
+}
