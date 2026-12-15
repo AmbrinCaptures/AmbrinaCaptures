@@ -7,6 +7,7 @@ import {
   discoveryOptions,
   fieldErrors,
   inquirySchema,
+  projectTypeLinks,
   projectTypes,
   type InquiryErrors,
 } from "@/lib/inquiry";
@@ -20,7 +21,7 @@ type Status =
 
 const labels: Record<string, string> = {
   name: "Name",
-  organization: "Organization",
+  organization: "Team, school or brand",
   email: "Email",
   projectType: "Project type",
   description: "Project description",
@@ -55,7 +56,7 @@ function readForm(form: HTMLFormElement, startedAt: number) {
 function mailtoFor(data: ReturnType<typeof readForm>) {
   const body = [
     `Name: ${data.name}`,
-    `Organization: ${data.organization}`,
+    `Team, school or brand: ${data.organization || "None given"}`,
     `Email: ${data.email}`,
     `Project type: ${data.projectType}`,
     `Dates: ${data.dates}`,
@@ -76,9 +77,13 @@ export function InquiryForm() {
   const startedAt = useRef(0);
   const summaryRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef<HTMLDivElement>(null);
+  const typeRef = useRef<HTMLSelectElement>(null);
 
   useEffect(() => {
     startedAt.current = Date.now();
+    // Links like /contact?type=family arrive with the project type chosen.
+    const pick = projectTypeLinks[new URLSearchParams(window.location.search).get("type") ?? ""];
+    if (pick && typeRef.current) typeRef.current.value = pick;
   }, []);
 
   useEffect(() => {
@@ -200,9 +205,9 @@ export function InquiryForm() {
           {err("name")}
         </div>
         <div>
-          <label htmlFor="organization" className="field-label">Organization *</label>
-          <input id="organization" name="organization" autoComplete="organization" required className="field" aria-invalid={!!errors.organization} aria-describedby={describe("organization", "organization-hint")} />
-          <p id="organization-hint" className="mt-2 text-sm text-mute">Team, program, brand or agency. Athletes can write Independent.</p>
+          <label htmlFor="organization" className="field-label">Team, school or brand</label>
+          <input id="organization" name="organization" autoComplete="organization" className="field" aria-invalid={!!errors.organization} aria-describedby={describe("organization", "organization-hint")} />
+          <p id="organization-hint" className="mt-2 text-sm text-mute">Optional. Leave blank for family, headshot and portrait sessions.</p>
           {err("organization")}
         </div>
         <div className="md:col-span-2">
@@ -216,7 +221,7 @@ export function InquiryForm() {
         <legend className="meta mb-6">The project</legend>
         <div>
           <label htmlFor="projectType" className="field-label">Project type *</label>
-          <select id="projectType" name="projectType" required defaultValue="" className="field" aria-invalid={!!errors.projectType} aria-describedby={describe("projectType")}>
+          <select ref={typeRef} id="projectType" name="projectType" required defaultValue="" className="field" aria-invalid={!!errors.projectType} aria-describedby={describe("projectType")}>
             <option value="" disabled>Choose one</option>
             {projectTypes.map((p) => <option key={p}>{p}</option>)}
           </select>

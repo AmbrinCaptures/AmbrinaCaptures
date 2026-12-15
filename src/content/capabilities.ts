@@ -26,14 +26,14 @@ export const capabilities: Capability[] = [
     title: "Post-Production",
     summary: "Video editing, color grading, sound design, short-form content, campaign edits and editorial support.",
     outcome: "An editor who understands sport and pace, and delivers on deadline when the schedule moves.",
-    includes: ["Long and short-form editing", "Color grading", "Sound design", "Social cutdowns", "Overflow editing for in-house teams"],
+    includes: ["Athlete highlight mixtapes", "Long and short-form editing", "Color grading", "Sound design", "Social cutdowns", "Overflow editing for in-house teams"],
   },
   {
     slug: "photography",
     title: "Photography",
-    summary: "Sports, portraits, commercial imagery, athlete branding and visual documentation.",
+    summary: "Sports, family sessions, headshots, portraits, commercial imagery and athlete branding.",
     outcome: "Images with the same eye as the films, so stills and motion feel like one campaign.",
-    includes: ["Game and event photography", "Athlete portraits", "Media day", "Commercial and product stills", "Season documentation"],
+    includes: ["Game and event photography", "Family sessions", "Headshots", "Portraits and athlete portraits", "Media day", "Commercial and product stills"],
   },
 ];
 

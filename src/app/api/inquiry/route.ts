@@ -37,7 +37,7 @@ function emailBody(d: Inquiry) {
     `New project inquiry from ${d.name}`,
     "",
     `Name: ${d.name}`,
-    `Organization: ${d.organization}`,
+    `Team, school or brand: ${d.organization || "None given"}`,
     `Email: ${d.email}`,
     `Project type: ${d.projectType}`,
     `Budget: ${d.budget}`,
@@ -102,7 +102,7 @@ export async function POST(request: Request) {
         from,
         to: [to],
         reply_to: data.email,
-        subject: `Project inquiry: ${data.organization} (${data.projectType})`,
+        subject: `Project inquiry: ${data.organization || data.name} (${data.projectType})`,
         text: emailBody(data),
       }),
     });

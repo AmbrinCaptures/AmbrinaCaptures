@@ -194,7 +194,7 @@ export const projects: Project[] = [
     year: "2024",
     location: "Arizona",
     summary: "Same-day daily recaps from an elite high school basketball showcase, distributed through a local news station.",
-    cover: clip("section7-loop", "Girls' basketball game at the Section 7 showcase", 960, 540),
+    cover: clip("section7-loop", "High school basketball game at the Section 7 showcase", 960, 540),
     featured: 2,
     published: true,
   },

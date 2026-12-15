@@ -61,7 +61,7 @@ export const media = {
   /** Home page opening: a silent drone loop. Swap for a still with img(...) any time. */
   hero: clip(
     "hero-aerial-loop",
-    "Drone shot of a team gathered on a desert hilltop at sunset above a Phoenix-area neighborhood",
+    "Drone shot of a desert hilltop at sunset, with a group gathered at the top and Phoenix-area homes below",
     1600,
     900,
   ),
