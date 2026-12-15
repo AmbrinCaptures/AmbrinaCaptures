@@ -3,17 +3,22 @@ import { publishedProjects } from "@/content/projects";
 import { WorkIndex } from "@/components/WorkIndex";
 import { LineReveal } from "@/components/Reveal";
 import { ClosingCta } from "@/components/sections/ClosingCta";
+import { pageMetadata, pageSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Work: Sports Films, Basketball Video & Photography",
+const seo = {
+  title: "Sports Video & Photography Portfolio",
   description:
-    "Selected sports filmmaking, basketball video production, editing and photography by AmbrinaCaptures, a Phoenix sports videographer working with teams, events and brands nationwide.",
-  alternates: { canonical: "/work" },
+    "Basketball films, game recaps, event coverage and sports photography by Phoenix sports videographer Ambrina Zahara, including work with the Phoenix Suns, Phoenix Mercury and Nike EYBL Girls.",
+  path: "/work",
 };
+
+export const metadata: Metadata = pageMetadata(seo);
 
 export default function WorkPage() {
   return (
     <>
+      <JsonLd data={pageSchema({ type: "CollectionPage", name: seo.title, description: seo.description, path: seo.path, crumbs: [{ name: "Work", path: seo.path }] })} />
       <section className="shell pb-16 pt-36 md:pb-20 md:pt-48">
         <p className="meta rec mb-6">Work</p>
         <h1 className="display-xl">

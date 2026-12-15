@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { Providers } from "@/components/Providers";
 import { site } from "@/content/site";
+import { capabilities } from "@/content/capabilities";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
@@ -64,6 +65,27 @@ const organization = {
     "Sports photography",
     "Commercial videography",
   ],
+  slogan: "Preserving how it felt.",
+  image: `${site.url}/opengraph-image`,
+  logo: `${site.url}/icon.svg`,
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Creative production services",
+    itemListElement: capabilities.map((c) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: c.title, description: c.summary, url: `${site.url}/capabilities#${c.slug}` },
+    })),
+  },
+};
+
+const website = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${site.url}/#website`,
+  url: site.url,
+  name: site.name,
+  publisher: { "@id": `${site.url}/#business` },
+  inLanguage: "en-US",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -83,6 +105,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Providers>
         <div className="grain" aria-hidden="true" />
         <JsonLd data={organization} />
+        <JsonLd data={website} />
       </body>
     </html>
   );

@@ -6,13 +6,17 @@ import { FrameReveal, LineReveal, Reveal } from "@/components/Reveal";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { Credibility } from "@/components/sections/Credibility";
 import { Manifesto } from "@/components/sections/Manifesto";
+import { pageMetadata, pageSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "About Ambrina Zahara, Founder",
+const seo = {
+  title: "About Ambrina Zahara, Phoenix Sports Videographer",
   description:
-    "Ambrina Zahara is a Phoenix filmmaker, video editor and photographer working in professional, collegiate and national basketball, and the founder of AmbrinaCaptures.",
-  alternates: { canonical: "/about" },
+    "Meet Ambrina Zahara, a Phoenix sports videographer, video editor and photographer working in professional, collegiate and women's basketball, and the founder of AmbrinaCaptures.",
+  path: "/about",
 };
+
+export const metadata: Metadata = pageMetadata(seo);
 
 const person = {
   "@context": "https://schema.org",
@@ -28,6 +32,7 @@ const person = {
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={pageSchema({ type: "AboutPage", name: seo.title, description: seo.description, path: seo.path, crumbs: [{ name: "About", path: seo.path }] })} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person).replace(/</g, "\\u003c") }} />
 
       <section className="shell grid gap-12 pb-20 pt-36 md:grid-cols-12 md:pt-48">

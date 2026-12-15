@@ -5,13 +5,17 @@ import { CapabilitiesList } from "@/components/sections/CapabilitiesList";
 import { Partnerships } from "@/components/sections/Partnerships";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { LineReveal, Reveal } from "@/components/Reveal";
+import { pageMetadata, pageSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Capabilities: Sports Video Production, Editing & Photography in Arizona",
+const seo = {
+  title: "Sports Video Production Services in Phoenix, Arizona",
   description:
-    "Sports and documentary production, brand and campaign video, post-production and sports photography from AmbrinaCaptures, a Phoenix creative production company working nationwide.",
-  alternates: { canonical: "/capabilities" },
+    "Sports documentary production, basketball videography, commercial video, sports video editing and photography for teams, brands and athletes. Based in Phoenix, Arizona and available nationwide.",
+  path: "/capabilities",
 };
+
+export const metadata: Metadata = pageMetadata(seo);
 
 const process = [
   { t: "Conversation", d: "We talk through the goal, the audience and what success looks like for your organization." },
@@ -23,6 +27,7 @@ const process = [
 export default function CapabilitiesPage() {
   return (
     <>
+      <JsonLd data={pageSchema({ type: "WebPage", name: seo.title, description: seo.description, path: seo.path, crumbs: [{ name: "Capabilities", path: seo.path }] })} />
       <section className="shell pb-16 pt-36 md:pt-48">
         <p className="meta rec mb-6">Capabilities</p>
         <h1 className="display-xl max-w-[13ch]">

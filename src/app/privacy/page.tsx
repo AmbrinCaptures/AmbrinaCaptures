@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
+import { pageMetadata, pageSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
+const seo = {
   title: "Privacy Policy",
-  description: "How AmbrinaCaptures handles information sent through this website.",
-  alternates: { canonical: "/privacy" },
+  description:
+    "How AmbrinaCaptures handles the information you send through this website.",
+  path: "/privacy",
 };
+
+export const metadata: Metadata = pageMetadata(seo);
 
 export default function PrivacyPage() {
   return (
+    <>
+      <JsonLd data={pageSchema({ type: "WebPage", name: seo.title, description: seo.description, path: seo.path, crumbs: [{ name: "Privacy policy", path: seo.path }] })} />
     <article className="shell max-w-3xl pb-28 pt-36 md:pt-48">
       <p className="meta mb-6">Last updated December 2026</p>
       <h1 className="display-lg">Privacy policy</h1>
@@ -49,5 +56,6 @@ export default function PrivacyPage() {
         </section>
       </div>
     </article>
+    </>
   );
 }

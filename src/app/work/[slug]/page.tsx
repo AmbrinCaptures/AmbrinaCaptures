@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, publishedProjects, relatedProjects, hasLiveCaseStudy, type Deliverable } from "@/content/projects";
@@ -17,14 +18,12 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const p = getProject(slug);
   if (!p?.caseStudy) return {};
-  const draft = p.caseStudy.status === "draft";
-  return {
+  return pageMetadata({
     title: `${p.title} Case Study`,
     description: p.summary,
-    alternates: { canonical: `/work/${p.slug}` },
-    robots: draft ? { index: false, follow: false } : undefined,
-    openGraph: { title: `${p.title} | ${site.name}`, description: p.summary, url: `/work/${p.slug}` },
-  };
+    path: `/work/${p.slug}`,
+    noindex: p.caseStudy.status === "draft",
+  });
 }
 
 /** Clearly marked gap for copy Ambrina still needs to supply. */

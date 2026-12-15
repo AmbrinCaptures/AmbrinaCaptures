@@ -1,10 +1,22 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, pageSchema } from "@/lib/seo";
 import { LineReveal, Reveal } from "@/components/Reveal";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { Media } from "@/components/Media";
 import { media } from "@/content/media";
 import { credibility, site } from "@/content/site";
 import { featuredProjects, hasLiveCaseStudy } from "@/content/projects";
+
+const seo = {
+  title: "Phoenix Sports Videographer & Photographer | AmbrinaCaptures",
+  description:
+    "AmbrinaCaptures is a woman-owned sports video production company in Phoenix, Arizona: basketball videography, sports documentaries, video editing and photography for teams, brands and athletes.",
+  path: "/",
+};
+
+export const metadata: Metadata = pageMetadata({ ...seo, absoluteTitle: true });
 
 /** The home page stays short: one photo, the promise, a taste of the work. Everything else has its own page. */
 export default function Home() {
@@ -15,6 +27,7 @@ export default function Home() {
 
   return (
     <>
+      <JsonLd data={pageSchema({ name: seo.title, description: seo.description, path: seo.path })} />
       {/* Hero: one full-bleed photograph, the brand promise, two paths. */}
       <section aria-labelledby="hero-title" className="relative flex min-h-[100svh] items-end overflow-hidden">
         <Media asset={media.heroPhoto} fill labelTop priority sizes="100vw" className="!absolute" imgClassName="object-[70%_center]" />

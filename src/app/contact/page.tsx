@@ -2,16 +2,22 @@ import type { Metadata } from "next";
 import { site } from "@/content/site";
 import { InquiryForm } from "@/components/InquiryForm";
 import { LineReveal } from "@/components/Reveal";
+import { pageMetadata, pageSchema } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Start a Project: Hire a Phoenix Sports Videographer",
+const seo = {
+  title: "Hire a Phoenix Sports Videographer",
   description:
-    "Tell AmbrinaCaptures about your sports film, campaign, editing or photography project. Based in Phoenix, Arizona and available worldwide.",
-  alternates: { canonical: "/contact" },
+    "Planning a sports film, campaign, event or photo shoot? Tell AmbrinaCaptures about your project. Based in Phoenix, Arizona and available to travel.",
+  path: "/contact",
 };
+
+export const metadata: Metadata = pageMetadata(seo);
 
 export default function ContactPage() {
   return (
+    <>
+      <JsonLd data={pageSchema({ type: "ContactPage", name: seo.title, description: seo.description, path: seo.path, crumbs: [{ name: "Contact", path: seo.path }] })} />
     <section className="shell grid gap-16 pb-28 pt-36 md:grid-cols-12 md:pt-48">
       <div className="md:col-span-4">
         <p className="meta rec mb-6">Start a project</p>
@@ -48,5 +54,6 @@ export default function ContactPage() {
         <InquiryForm />
       </div>
     </section>
+    </>
   );
 }
