@@ -39,8 +39,7 @@ Only use **Independent client** when the organization hired AmbrinaCaptures dire
 
 A case study page is built from `caseStudy` in `projects.ts`:
 
-- `status: "draft"` means the page exists at `/work/<slug>` so you can preview it, but it is hidden from search engines,
-  not linked anywhere, and shows "Content needed" boxes where copy is missing.
+- `status: "draft"` keeps the notes for later: the page is not shown at all (it answers 404).
 - Change it to `status: "published"` once the overview, challenge, approach and media are filled in.
   It then appears on the Work page, the home page, and the sitemap.
 - `results` only show when `verified: true`. Only mark a result verified if you can point to a source
