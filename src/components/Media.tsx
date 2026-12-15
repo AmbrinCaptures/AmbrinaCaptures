@@ -10,13 +10,15 @@ type Props = {
   /** Fill the parent box instead of keeping the asset's own ratio. */
   fill?: boolean;
   imgClassName?: string;
+  /** Put the placeholder label at the top, clear of the header (full-screen heroes). */
+  labelTop?: boolean;
 };
 
 /**
  * Renders an image or video from the media registry, or a clearly labeled
  * placeholder (with the recommended size) when no file has been supplied.
  */
-export function Media({ asset, className = "", sizes = "100vw", priority, fill, imgClassName = "" }: Props) {
+export function Media({ asset, className = "", sizes = "100vw", priority, fill, imgClassName = "", labelTop }: Props) {
   const ratio = `${asset.width} / ${asset.height}`;
   const box = fill ? "absolute inset-0" : "relative w-full";
   const style = fill ? undefined : { aspectRatio: ratio };
@@ -24,7 +26,7 @@ export function Media({ asset, className = "", sizes = "100vw", priority, fill, 
   if (!asset.src) {
     return (
       <div
-        className={`placeholder ${box} flex ${fill ? "items-start pt-16 sm:pt-20" : "items-end"} overflow-hidden ${className}`}
+        className={`placeholder ${box} flex ${labelTop ? "items-start pt-16 sm:pt-20" : "items-end"} overflow-hidden ${className}`}
         style={style}
         role="img"
         aria-label={`Placeholder: ${asset.alt}`}

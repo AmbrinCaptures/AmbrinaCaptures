@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { media } from "@/content/media";
-import { brandLines, credibility, philosophyQuote, site } from "@/content/site";
+import { brandLines, site } from "@/content/site";
 import { Media } from "@/components/Media";
 import { FrameReveal, LineReveal, Reveal } from "@/components/Reveal";
 import { ClosingCta } from "@/components/sections/ClosingCta";
+import { Credibility } from "@/components/sections/Credibility";
+import { Manifesto } from "@/components/sections/Manifesto";
 
 export const metadata: Metadata = {
   title: "About Ambrina Zahara, Founder",
@@ -64,24 +66,19 @@ export default function AboutPage() {
               audience and for the person who will watch it years from now. The athlete after the last game. The parent in the
               stands. The kid who grows up to see what they did.
             </p>
-            <p className="feel text-[1.5rem] leading-snug">&ldquo;{philosophyQuote}&rdquo;</p>
           </Reveal>
         </div>
       </section>
 
-      {/* The work so far */}
-      <section aria-labelledby="path-title" className="shell grid gap-12 py-24 md:grid-cols-12 md:py-32">
+      <Credibility />
+
+      <section aria-labelledby="next-title" className="shell grid gap-12 pb-24 md:grid-cols-12 md:pb-32">
         <Reveal className="md:col-span-5">
-          <h2 id="path-title" className="display-md">
-            Built in the game.
+          <h2 id="next-title" className="display-md">
+            Where it&apos;s going.
           </h2>
         </Reveal>
         <Reveal className="space-y-6 text-[1.0625rem] leading-relaxed text-ivory/90 md:col-span-6 md:col-start-7" delay={0.08}>
-          <p>
-            My work has taken me inside the Phoenix Suns and Phoenix Mercury as a video content editor, across 18 NCAA Division I
-            programs at Grand Canyon University, and onto the floor at Nike EYBL Girls, Section 7, HoopHall West and the Pro
-            Bowl. {credibility.recognition}
-          </p>
           <p>
             Through AmbrinaCaptures I produce independent sports documentaries, commercial video, photography and branded
             content for programs, trainers and athletes. I&apos;m completing a degree in Digital Film alongside that work, and
@@ -94,11 +91,7 @@ export default function AboutPage() {
         </Reveal>
       </section>
 
-      <section aria-label="Ambrina at work" className="shell pb-8">
-        <FrameReveal className="md:w-7/12 md:ml-auto">
-          <Media asset={media.founderAtWork} sizes="(min-width: 768px) 58vw, 100vw" />
-        </FrameReveal>
-      </section>
+      <Manifesto />
 
       <ClosingCta />
     </>

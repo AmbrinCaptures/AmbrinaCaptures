@@ -45,15 +45,12 @@ const img = (alt: string, width: number, height: number, note?: string, src?: st
 });
 
 export const media = {
-  heroReel: {
-    kind: "video",
-    src: undefined,
-    poster: undefined,
-    alt: "AmbrinaCaptures showreel",
-    width: 1920,
-    height: 1080,
-    note: "Showreel loop, 20 to 40 seconds, MP4 (H.264) under 8 MB, no audio needed. Add a 1920×1080 poster frame.",
-  } as VideoAsset,
+  heroPhoto: img(
+    "Your best game-day photograph",
+    2560,
+    1440,
+    "Your home page photo: one strong, wide frame, 2560×1440 (16:9). Keep the subject right of center; the headline sits on the left.",
+  ),
 
   founderPortrait: img(
     "Ambrina Zahara courtside with her camera",

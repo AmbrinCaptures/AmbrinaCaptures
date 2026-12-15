@@ -57,7 +57,7 @@ Export JPG at about 80% quality. The site resizes and converts images automatica
 
 | Asset | Where | Size | Notes |
 | --- | --- | --- | --- |
-| Showreel loop | `media.heroReel` | 1920×1080 MP4 (H.264), under 8 MB, 20–40 s, no audio | Plus a 1920×1080 `poster` JPG |
+| Home page photo | `media.heroPhoto` | 2560×1440 (16:9) | Your strongest wide frame. Keep the subject right of center; the headline sits on the left |
 | Founder portrait | `media.founderPortrait` | 1600×2000 (4:5) | Currently your courtside photo at low resolution. Replace with an editorial portrait |
 | Founder at work | `media.founderAtWork` | 1600×2000 (4:5) | Behind the camera, on the sideline, editing |
 | Manifesto image | `media.manifestoStill` | 2400×1350 (16:9) | A quiet, human frame: an embrace, an empty gym, a parent in the stands |

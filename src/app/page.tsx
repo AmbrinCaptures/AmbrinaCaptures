@@ -1,23 +1,32 @@
 import Link from "next/link";
-import { HeroReel } from "@/components/HeroReel";
 import { LineReveal, Reveal } from "@/components/Reveal";
-import { Credibility } from "@/components/sections/Credibility";
-import { FeaturedWork } from "@/components/sections/FeaturedWork";
-import { Manifesto } from "@/components/sections/Manifesto";
-import { CapabilitiesList } from "@/components/sections/CapabilitiesList";
-import { Partnerships } from "@/components/sections/Partnerships";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { Media } from "@/components/Media";
 import { media } from "@/content/media";
-import { site } from "@/content/site";
+import { credibility, site } from "@/content/site";
+import { featuredProjects, hasLiveCaseStudy } from "@/content/projects";
 
+/** The home page stays short: one photo, the promise, a taste of the work. Everything else has its own page. */
 export default function Home() {
+  const experience = [...credibility.staff.items, ...credibility.events.items].map((i) =>
+    i.name === "Grand Canyon University Athletics" ? "GCU Athletics" : i.name,
+  );
+  const selected = featuredProjects.slice(0, 3);
+
   return (
     <>
-      {/* Hero: performance. Full-bleed reel, the brand promise, two paths. */}
+      {/* Hero: one full-bleed photograph, the brand promise, two paths. */}
       <section aria-labelledby="hero-title" className="relative flex min-h-[100svh] items-end overflow-hidden">
-        <HeroReel />
-        <div className="shell relative z-10 pb-28 pt-40 md:pb-32">
+        <Media asset={media.heroPhoto} fill labelTop priority sizes="100vw" className="!absolute" imgClassName="object-[70%_center]" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg, rgb(12 12 12 / 0.8) 0%, rgb(12 12 12 / 0.35) 55%, rgb(12 12 12 / 0) 100%), linear-gradient(180deg, rgb(12 12 12 / 0.45) 0%, rgb(12 12 12 / 0) 30%, rgb(12 12 12 / 0.85) 100%)",
+          }}
+        />
+        <div className="shell relative z-10 pb-20 pt-40 md:pb-28">
           <p className="meta rec mb-6">
             {site.city}, {site.region} · Sports film, editing and photography
           </p>
@@ -36,58 +45,70 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <a
-          href="#experience-title"
-          className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 md:flex"
-          aria-label="Scroll to the next section"
-        >
-          <span className="meta">Scroll</span>
-          <span className="relative block h-12 w-px overflow-hidden bg-ivory/20" aria-hidden="true">
-            <span className="absolute inset-x-0 top-0 block h-1/2 animate-[scrollcue_2.2s_ease-in-out_infinite] bg-ivory motion-reduce:animate-none" />
-          </span>
-        </a>
       </section>
 
-      <Credibility />
-      <FeaturedWork />
-      <Manifesto />
+      {/* Experience in one line; the full breakdown lives on About. */}
+      <section aria-labelledby="experience-strip" className="border-y border-line">
+        <div className="shell flex flex-col gap-4 py-7 md:flex-row md:items-center md:gap-10">
+          <h2 id="experience-strip" className="meta shrink-0">
+            Experience
+          </h2>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem] text-ivory/85">
+            {experience.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
+          <Link href="/about" className="link-arrow shrink-0 md:ml-auto">
+            My story <span className="arrow" aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </section>
 
-      <section aria-labelledby="cap-title" className="shell py-24 md:py-32">
-        <div className="mb-14 flex flex-wrap items-end justify-between gap-6">
+      {/* A taste of the work. */}
+      <section aria-labelledby="work-title" className="shell py-24 md:py-32">
+        <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <Reveal>
-            <p className="meta rec mb-5">Capabilities</p>
-            <h2 id="cap-title" className="display-lg">
-              What I make.
+            <p className="meta rec mb-5">Selected work</p>
+            <h2 id="work-title" className="display-lg">
+              In the moment.
             </h2>
           </Reveal>
-          <Link href="/capabilities" className="link-arrow">
-            All capabilities <span className="arrow" aria-hidden="true">→</span>
+          <Link href="/work" className="link-arrow">
+            All work <span className="arrow" aria-hidden="true">→</span>
           </Link>
         </div>
-        <CapabilitiesList />
-      </section>
-
-      <Partnerships />
-
-      {/* Founder */}
-      <section aria-labelledby="founder-title" className="shell grid items-center gap-12 py-24 md:grid-cols-12 md:py-36">
-        <div className="md:col-span-5">
-          <Media asset={media.founderPortrait} sizes="(min-width: 768px) 40vw, 100vw" priority={false} />
-        </div>
-        <Reveal className="md:col-span-6 md:col-start-7">
-          <p className="meta rec mb-5">Founder</p>
-          <h2 id="founder-title" className="display-lg">
-            Ambrina Zahara
-          </h2>
-          <p className="mt-8 max-w-lg text-[1.125rem] leading-relaxed text-ivory/90">
-            I&apos;m a filmmaker, editor and photographer working in professional, collegiate and national basketball. I started
-            AmbrinaCaptures to make work that keeps its value long after the final whistle, and I&apos;m building it into a
-            production company that can carry national campaigns.
-          </p>
-          <Link href="/about" className="link-arrow mt-8">
-            The story behind the company <span className="arrow" aria-hidden="true">→</span>
-          </Link>
-        </Reveal>
+        <ul className="grid gap-12 md:grid-cols-3 md:gap-8">
+          {selected.map((p, i) => {
+            const body = (
+              <>
+                <div className="relative aspect-[4/5] overflow-hidden">
+                  <div className="absolute inset-0 transition-transform duration-[1.4s] ease-[var(--ease-film)] group-hover:scale-[1.03]">
+                    <Media asset={p.cover} fill sizes="(min-width: 768px) 30vw, 100vw" />
+                  </div>
+                </div>
+                <p className="meta mt-5">
+                  {p.relationship}
+                  {p.year ? ` · ${p.year}` : ""}
+                </p>
+                <h3 className="display-sm mt-2">{p.title}</h3>
+                <p className="mt-2 text-[0.9375rem] text-mute">{p.disciplines.join(", ")}</p>
+              </>
+            );
+            return (
+              <Reveal as="li" key={p.slug} delay={i * 0.08}>
+                {hasLiveCaseStudy(p) ? (
+                  <Link href={`/work/${p.slug}`} className="group block">
+                    {body}
+                  </Link>
+                ) : (
+                  <Link href="/work" className="group block" aria-label={`${p.title}, see all work`}>
+                    {body}
+                  </Link>
+                )}
+              </Reveal>
+            );
+          })}
+        </ul>
       </section>
 
       <ClosingCta />

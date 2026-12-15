@@ -95,7 +95,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
 
       {/* Full-screen cinematic opening */}
       <header className="relative flex min-h-[100svh] items-end overflow-hidden">
-        <Media asset={cs.hero} fill priority sizes="100vw" className="!absolute" />
+        <Media asset={cs.hero} fill labelTop priority sizes="100vw" className="!absolute" />
         <div
           aria-hidden="true"
           className="absolute inset-0"
