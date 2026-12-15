@@ -73,7 +73,7 @@ export function Header() {
             </Link>
           ))}
           <Link href="/contact" className="btn-line min-h-11 px-5">
-            Let&apos;s talk
+            Book a shoot
           </Link>
         </nav>
 
@@ -115,7 +115,7 @@ export function Header() {
           </ul>
           <div className="space-y-6">
             <Link href="/contact" className="btn-solid w-full">
-              Let&apos;s talk
+              Book a shoot
             </Link>
             <p className="meta">
               {site.city}, {site.region} · {site.availability}

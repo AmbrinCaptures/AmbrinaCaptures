@@ -67,6 +67,19 @@ export function Manifesto() {
           </Reveal>
         </div>
 
+        <div className="mt-16 grid items-end gap-10 md:mt-20 md:grid-cols-12">
+          <figure className="md:col-span-7">
+            <Media asset={media.manifestoStill} imgClassName="memory-image" sizes="(min-width: 768px) 58vw, 100vw" />
+          </figure>
+          <Reveal className="md:col-span-5">
+            <blockquote>
+              <p className="feel text-[1.75rem] leading-[1.2] md:text-[2.25rem]">&ldquo;{philosophyQuote}&rdquo;</p>
+              <footer className="meta mt-6">
+                {site.founder}, Founder
+              </footer>
+            </blockquote>
+          </Reveal>
+        </div>
         <div ref={ref} className="mt-24 md:mt-32">
           <p className="meta mb-8">The value of a moment, over time</p>
           <div className="relative">
@@ -84,19 +97,6 @@ export function Manifesto() {
           </div>
         </div>
 
-        <div className="mt-28 grid items-end gap-10 md:mt-36 md:grid-cols-12">
-          <figure className="md:col-span-7">
-            <Media asset={media.manifestoStill} imgClassName="memory-image" sizes="(min-width: 768px) 58vw, 100vw" />
-          </figure>
-          <Reveal className="md:col-span-5">
-            <blockquote>
-              <p className="feel text-[1.75rem] leading-[1.2] md:text-[2.25rem]">&ldquo;{philosophyQuote}&rdquo;</p>
-              <footer className="meta mt-6">
-                {site.founder}, Founder
-              </footer>
-            </blockquote>
-          </Reveal>
-        </div>
       </div>
     </section>
   );

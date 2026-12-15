@@ -49,7 +49,7 @@ export function Footer() {
             </li>
             <li>
               <Link href="/contact" className="hover:text-white">
-                Let&apos;s talk
+                Book a shoot
               </Link>
             </li>
           </ul>

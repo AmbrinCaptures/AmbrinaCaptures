@@ -83,7 +83,9 @@ export default function AboutPage() {
 
       <Credibility />
 
-      <section aria-labelledby="next-title" className="shell grid gap-12 pb-24 md:grid-cols-12 md:pb-32">
+      <Manifesto />
+
+      <section aria-labelledby="next-title" className="shell grid gap-12 py-24 md:grid-cols-12 md:py-32">
         <Reveal className="md:col-span-5">
           <h2 id="next-title" className="display-md">
             Where it&apos;s going.
@@ -95,14 +97,8 @@ export default function AboutPage() {
             content for programs, trainers and athletes. I&apos;m completing a degree in Digital Film alongside that work, and
             everything I learn goes straight back into it.
           </p>
-          <p>
-            Where I&apos;m headed: the highest level of professional basketball, and a woman-owned production company trusted
-            with national campaigns and the stories of the athletes who define them.
-          </p>
         </Reveal>
       </section>
-
-      <Manifesto />
 
       <ClosingCta />
     </>

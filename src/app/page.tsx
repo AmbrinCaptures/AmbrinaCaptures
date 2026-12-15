@@ -90,6 +90,7 @@ export default function Home() {
           <p className="mt-6 text-[1.125rem] leading-relaxed text-ivory/85">
             Pick what you need and tell me a little about it. I&apos;ll send back a plan and a quote that fits.
           </p>
+          <p className="meta mt-4 text-ivory/80">Every photo and video below was shot and edited by me.</p>
         </Reveal>
         <ul className="grid gap-x-8 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => (

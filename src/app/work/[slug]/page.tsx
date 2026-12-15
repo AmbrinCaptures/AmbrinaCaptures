@@ -245,7 +245,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
       {/* Inquiry CTA */}
       <section className="shell border-t border-line py-24 md:py-32">
         <h2 className="display-lg max-w-[18ch]">
-          Have a project like this? <span className="feel font-normal">Let&apos;s talk.</span>
+          Have a project like this? <span className="feel font-normal">Let&apos;s make yours.</span>
         </h2>
         <Link href="/contact" className="btn-solid mt-10">
           Start a project <span className="arrow" aria-hidden="true">→</span>
