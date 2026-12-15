@@ -3,7 +3,7 @@
 The website for AmbrinaCaptures, a woman-owned creative production company in Phoenix, Arizona:
 sports filmmaking, editing, photography and storytelling.
 
-Built with Next.js (App Router), TypeScript, Tailwind CSS and Motion. Hosted on Vercel.
+Built with Next.js (App Router), TypeScript, Tailwind CSS and Motion. Hosted on Netlify.
 
 ## Run it locally
 
@@ -85,23 +85,26 @@ These are written from your résumé and our conversations. Please check each on
 - [ ] WNBA trainers: keep as a general description or name them (with their OK).
 - [ ] Public email: the site shows ambrinaphoto@gmail.com. Change `site.email` if you'd prefer a business address
       such as hello@ambrinacaptures.com.
-- [ ] Privacy policy (`src/app/privacy/page.tsx`): it names Vercel and Resend. Update it if you use different services.
+- [ ] Privacy policy (`src/app/privacy/page.tsx`): it names Netlify and Resend. Update it if you use different services.
 
-## Deploying to Vercel
+## Deploying to Netlify
 
-1. Sign in at vercel.com with GitHub and choose **Add New > Project**.
-2. Import `AmbrinCaptures/AmbrinaCaptures`. Vercel detects Next.js; keep the defaults.
-3. Deploy. Every branch and pull request gets its own preview link, so you can review changes before they go live.
+Netlify's free plan allows business sites. `netlify.toml` holds the build settings.
+
+1. Sign in at netlify.com with GitHub and choose **Add new project > Import an existing project > GitHub**.
+2. Pick `AmbrinCaptures/AmbrinaCaptures`. Netlify detects Next.js; keep the build settings it suggests.
+3. Choose the branch to deploy (the new site is on `main` once merged), then **Deploy**.
+4. Every pull request gets its own deploy preview link, so you can review changes before they go live.
 
 ### Turn on the inquiry form
 
 Until this is done, the form validates entries but tells visitors to email you instead. It never pretends to send.
 
 1. Create a free account at resend.com.
-2. In Resend, add and verify the domain `ambrinacaptures.com` (it gives you DNS records to add at your domain registrar).
+2. In Resend, add and verify the domain `ambrinacaptures.com` (it gives you DNS records to add where your domain's DNS is managed).
 3. Create an API key.
-4. In Vercel, open **Project > Settings > Environment Variables** and add:
-   - `RESEND_API_KEY`: the key from step 3
+4. In Netlify, open **Project configuration > Environment variables** and add:
+   - `RESEND_API_KEY`: the key from step 3 (mark it as secret)
    - `INQUIRY_TO_EMAIL`: where inquiries should arrive
    - `INQUIRY_FROM_EMAIL`: for example `AmbrinaCaptures <inquiries@ambrinacaptures.com>`
 5. Redeploy, then send yourself a test inquiry.
@@ -112,11 +115,12 @@ Spam protection is built in: a hidden honeypot field, a minimum time to fill the
 
 The domain currently points to Pixieset.
 
-1. In Vercel, open **Project > Settings > Domains** and add `ambrinacaptures.com` and `www.ambrinacaptures.com`.
-2. Vercel shows the DNS records to set. Add them at the registrar where you bought the domain.
+1. In Netlify, open **Domain management > Add a domain** and add `ambrinacaptures.com` (Netlify adds `www` too).
+2. Netlify shows the DNS records to set. Add them at the registrar where you bought the domain,
+   or move the domain's DNS to Netlify when it offers to.
 3. If you still want Pixieset for client galleries, point a subdomain such as `galleries.ambrinacaptures.com` at Pixieset
    (Pixieset's custom domain settings explain how), and link to it from the site.
-4. Once DNS updates (minutes to a few hours), the new site is live.
+4. Once DNS updates (minutes to a few hours), Netlify turns on HTTPS automatically and the new site is live.
 
 ### After launch
 

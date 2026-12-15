@@ -5,7 +5,7 @@ import { site } from "@/content/site";
  * Project inquiry endpoint.
  *
  * Sends the inquiry by email through Resend (free tier) when these
- * environment variables are set in Vercel:
+ * environment variables are set in Netlify:
  *   RESEND_API_KEY      API key from resend.com
  *   INQUIRY_TO_EMAIL    where inquiries should arrive
  *   INQUIRY_FROM_EMAIL  a sender on a domain verified in Resend,

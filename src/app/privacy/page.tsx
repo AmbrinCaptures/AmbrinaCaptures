@@ -31,7 +31,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="display-sm mb-3 text-ivory">Services that process it</h2>
           <p>
-            The site is hosted by Vercel, and inquiry emails are delivered by Resend. Both process data on my behalf to run
+            The site is hosted by Netlify, and inquiry emails are delivered by Resend. Both process data on my behalf to run
             the site and deliver your message. Like most websites, the host may keep basic technical logs such as IP address
             and browser type for security.
           </p>
