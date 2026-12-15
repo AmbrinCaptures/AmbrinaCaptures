@@ -33,21 +33,28 @@ const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
 function emailBody(d: Inquiry) {
+  const rows: [string, string][] = [
+    ["Booking", d.projectType],
+    ["Session length", d.sessionLength],
+    ["Locations", d.locations],
+    ["Group size", d.groupSize],
+    ["Budget", d.budget],
+    ["Date", d.dates],
+    ["Location", d.location],
+    ["Team, school or brand", d.organization],
+    ["Deliverables", d.deliverables.join(", ")],
+    ["Deliverable notes", d.deliverableNotes],
+    ["Name", d.name],
+    ["Email", d.email],
+    ["Phone", d.phone],
+    ["Found via", d.discovery],
+  ];
   return [
-    `New project inquiry from ${d.name}`,
+    `New booking request from ${d.name}`,
     "",
-    `Name: ${d.name}`,
-    `Team, school or brand: ${d.organization || "None given"}`,
-    `Email: ${d.email}`,
-    `Project type: ${d.projectType}`,
-    `Budget: ${d.budget}`,
-    `Dates: ${d.dates || "Not given"}`,
-    `Location: ${d.location}`,
-    `Deliverables: ${d.deliverables.length ? d.deliverables.join(", ") : "Not given"}`,
-    `Deliverable notes: ${d.deliverableNotes || "None"}`,
-    `Found us via: ${d.discovery}`,
+    ...rows.filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`),
     "",
-    "Project description:",
+    "Details:",
     d.description,
   ].join("\n");
 }
@@ -102,7 +109,7 @@ export async function POST(request: Request) {
         from,
         to: [to],
         reply_to: data.email,
-        subject: `Project inquiry: ${data.organization || data.name} (${data.projectType})`,
+        subject: `Booking request: ${data.organization || data.name} (${data.projectType})`,
         text: emailBody(data),
       }),
     });

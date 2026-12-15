@@ -20,13 +20,13 @@ export default function ContactPage() {
       <JsonLd data={pageSchema({ type: "ContactPage", name: seo.title, description: seo.description, path: seo.path, crumbs: [{ name: "Contact", path: seo.path }] })} />
     <section className="shell grid gap-16 pb-28 pt-36 md:grid-cols-12 md:pt-48">
       <div className="md:col-span-4">
-        <p className="meta rec mb-6">Start a project</p>
+        <p className="meta rec mb-6">Book a shoot</p>
         <h1 className="display-lg">
           <LineReveal lines={["Tell me about", <span key="b" className="feel font-normal">the moment.</span>]} />
         </h1>
         <p className="mt-8 text-ivory/85">
-          Share what you have in mind and I&apos;ll reply personally with next steps. Every project is quoted
-          individually, so there&apos;s no need to have everything figured out.
+          A mini photo session or a full season of game film, it all starts here. Answer a few quick questions and
+          I&apos;ll reply personally with ideas and a quote that fits. No need to have everything figured out.
         </p>
         <dl className="mt-12 space-y-6 text-sm">
           <div>
