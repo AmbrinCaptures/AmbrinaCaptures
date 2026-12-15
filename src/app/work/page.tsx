@@ -20,8 +20,8 @@ export default function WorkPage() {
           <LineReveal lines={["Work that", <span key="b" className="feel font-normal">stays.</span>]} />
         </h1>
         <p className="mt-8 max-w-xl text-[1.125rem] text-ivory/85">
-          Sports storytelling, campaigns, documentary, photography and editing. Each project lists how the work happened:
-          as a staff role, as event coverage, or for a client of AmbrinaCaptures.
+          Films, photos and edits from the teams, events and athletes I&apos;ve worked with. Each project shows how I was
+          involved: on staff, covering an event, or hired directly through AmbrinaCaptures.
         </p>
       </section>
       <section className="shell pb-24" aria-label="Projects">

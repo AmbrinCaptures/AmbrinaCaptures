@@ -29,8 +29,8 @@ export default function CapabilitiesPage() {
           <LineReveal lines={["Made for the moment.", <span key="b" className="feel font-normal">Meaningful for a lifetime.</span>]} />
         </h1>
         <p className="mt-8 max-w-xl text-[1.125rem] text-ivory/85">
-          AmbrinaCaptures works with professional and collegiate programs, brands, agencies and athletes. Every project is
-          scoped around what the work needs to do, from a single campaign to a full season.
+          Whether you&apos;re a team, a brand or an athlete, I&apos;ll shape the project around what you actually need, from a
+          single game day to a full season. Not sure what that looks like yet? That&apos;s what the first conversation is for.
         </p>
         <span className="sr-only">{brandLines.lifetime}</span>
       </section>

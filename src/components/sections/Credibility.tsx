@@ -14,7 +14,7 @@ export function Credibility() {
         <Reveal className="md:col-span-4">
           <p className="meta rec mb-5">Experience</p>
           <h2 id="experience-title" className="display-md max-w-sm">
-            Trusted inside the game.
+            Where I&apos;ve worked.
           </h2>
           <p className="mt-6 max-w-sm text-mute">{credibility.recognition}</p>
         </Reveal>

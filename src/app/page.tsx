@@ -38,10 +38,10 @@ export default function Home() {
           </p>
           <div className="mt-10 flex flex-wrap gap-3">
             <Link href="/work" className="btn-solid">
-              Explore Our Work <span className="arrow" aria-hidden="true">→</span>
+              See my work <span className="arrow" aria-hidden="true">→</span>
             </Link>
             <Link href="/contact" className="btn-line">
-              Start a Project
+              Let&apos;s talk
             </Link>
           </div>
         </div>
@@ -51,16 +51,43 @@ export default function Home() {
       <section aria-labelledby="experience-strip" className="border-y border-line">
         <div className="shell flex flex-col gap-4 py-7 md:flex-row md:items-center md:gap-10">
           <h2 id="experience-strip" className="meta shrink-0">
-            Experience
+            Where I&apos;ve worked
           </h2>
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem] text-ivory/85">
             {experience.map((name) => (
               <li key={name}>{name}</li>
             ))}
           </ul>
-          <Link href="/about" className="link-arrow shrink-0 md:ml-auto">
-            My story <span className="arrow" aria-hidden="true">→</span>
-          </Link>
+        </div>
+      </section>
+
+      {/* A hello from the person behind the camera. */}
+      <section aria-labelledby="hello-title" className="on-ivory bg-ivory text-ink">
+        <div className="shell grid items-center gap-10 py-20 md:grid-cols-12 md:gap-12 md:py-28">
+          <div className="md:col-span-4">
+            <Media asset={media.founderPortrait} sizes="(min-width: 768px) 33vw, 100vw" />
+          </div>
+          <Reveal className="md:col-span-7 md:col-start-6">
+            <h2 id="hello-title" className="display-lg">
+              Hi, I&apos;m <span className="feel font-normal">Ambrina.</span>
+            </h2>
+            <p className="mt-6 max-w-xl text-[1.125rem] leading-relaxed">
+              I film, edit and photograph sports, mostly basketball, here in Phoenix and wherever the game takes me. I love
+              the big plays, but I&apos;m really there for the moments around them: the huddle, the hug after the buzzer,
+              the look on a parent&apos;s face. Those are the shots people come back to years later.
+            </p>
+            <p className="mt-4 max-w-xl text-[1.125rem] leading-relaxed">
+              If you have a game, a season or a story you want to remember, I&apos;d love to hear about it.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <Link href="/contact" className="btn-solid">
+                Say hello <span className="arrow" aria-hidden="true">→</span>
+              </Link>
+              <Link href="/about" className="link-arrow">
+                My story <span className="arrow" aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -68,9 +95,9 @@ export default function Home() {
       <section aria-labelledby="work-title" className="shell py-24 md:py-32">
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
           <Reveal>
-            <p className="meta rec mb-5">Selected work</p>
+            <p className="meta rec mb-5">Recent work</p>
             <h2 id="work-title" className="display-lg">
-              In the moment.
+              A few favorites.
             </h2>
           </Reveal>
           <Link href="/work" className="link-arrow">
