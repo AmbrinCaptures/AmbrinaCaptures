@@ -30,7 +30,7 @@ Everything you'd normally change lives in `src/content/`. You shouldn't need to 
 
 Each project has a `relationship` so the site never implies the wrong thing about who hired whom:
 
-- **Staff role**: work done as part of an organization's team (Suns, Mercury, GCU).
+- **Staff role**: work done as part of an organization's team (Suns, GCU).
 - **Event coverage**: filming at an event.
 - **Independent client**: commissioned directly by AmbrinaCaptures.
 - **Original production**: your own film or project.
@@ -57,7 +57,7 @@ Export JPG at about 80% quality. The site resizes and converts images automatica
 
 | Asset | Where | Size | Notes |
 | --- | --- | --- | --- |
-| Home page photo | `media.heroPhoto` | 2560×1440 (16:9) | Your strongest wide frame. Keep the subject right of center; the headline sits on the left |
+| Home page opening | `media.hero` | 1600×900 drone loop (in place) | Swap for another clip with `clip(...)` or a still with `img(...)`; the headline sits on the left |
 | Founder portrait | `media.founderPortrait` | 1600×2000 (4:5) | Currently your courtside photo at low resolution. Replace with an editorial portrait |
 | Founder at work | `media.founderAtWork` | 1600×2000 (4:5) | Behind the camera, on the sideline, editing |
 | Manifesto image | `media.manifestoStill` | 2400×1350 (16:9) | A quiet, human frame: an embrace, an empty gym, a parent in the stands |
@@ -66,7 +66,7 @@ Export JPG at about 80% quality. The site resizes and converts images automatica
 | Behind the scenes | `caseStudy.bts` | 1600×1200 (4:3) | Two or three per case study |
 | Deliverables | `caseStudy.deliverables` | Vimeo/YouTube embeds or images | Final films and photos |
 
-Before you add footage or photos from the Suns, Mercury, GCU, Nike EYBL, Section 7, HoopHall West or the Pro Bowl,
+Before you add footage or photos from the Suns, GCU, Nike EYBL, Section 7, HoopHall West or the Pro Bowl,
 confirm you have permission to show it in your portfolio. Do not add team or league logos unless you have written permission.
 
 The social share image (the preview when the link is posted) is generated automatically from `src/app/opengraph-image.tsx`.
@@ -75,16 +75,15 @@ The social share image (the preview when the link is posted) is generated automa
 
 These are written from your résumé and our conversations. Please check each one:
 
-- [ ] **About page loss story** (`src/app/about/page.tsx`): the paragraph about losing someone close is a draft
-      placeholder in your voice. Rewrite it in your own words, or remove it.
-- [ ] Suns and Mercury: title ("Video content editor") and whether you want years shown.
-- [ ] GCU: "18 NCAA Division I programs" and the years.
-- [ ] HoopHall West and Pro Bowl: your role and the year.
+- [x] About page story: your own words, lightly edited.
+- [x] Phoenix Suns: videographer and editor (Mercury removed). No years shown.
+- [ ] GCU: 2025–2026 confirmed. Still check "18 NCAA Division I programs".
+- [ ] HoopHall West: your role and the year. Pro Bowl: videographer, crowd emotion (year still open).
 - [ ] Mountain Ridge Flag Football: the +35% camp enrollment and +60% following figures are hidden until you have a source.
-- [ ] "Work featured on ESPN and SportsCenter": keep only if you can point to the clips.
-- [ ] WNBA trainers: keep as a general description or name them (with their OK).
-- [ ] Public email: the site shows ambrinaphoto@gmail.com. Change `site.email` if you'd prefer a business address
-      such as hello@ambrinacaptures.com.
+- [x] "Work featured on ESPN and SportsCenter": confirmed.
+- [x] Elijah Knox (WNBA trainer, now a high school coach): named on the site.
+- [x] Public email: ambrinaphoto@gmail.com stays.
+- [ ] Section 7: the recap shows a 2025 champions banner; the site says 2024.
 - [ ] Privacy policy (`src/app/privacy/page.tsx`): it names Netlify and Resend. Update it if you use different services.
 
 ## Deploying to Netlify

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { preload } from "react-dom";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata, pageSchema } from "@/lib/seo";
 import { LineReveal, Reveal } from "@/components/Reveal";
@@ -20,6 +21,8 @@ export const metadata: Metadata = pageMetadata({ ...seo, absoluteTitle: true });
 
 /** The home page stays short: one photo, the promise, a taste of the work. Everything else has its own page. */
 export default function Home() {
+  // The hero video waits for the browser; its poster frame is the first thing people see.
+  if (media.hero.kind === "video" && media.hero.poster) preload(media.hero.poster, { as: "image", fetchPriority: "high" });
   const experience = [...credibility.staff.items, ...credibility.events.items].map((i) =>
     i.name === "Grand Canyon University Athletics" ? "GCU Athletics" : i.name,
   );
@@ -28,19 +31,19 @@ export default function Home() {
   return (
     <>
       <JsonLd data={pageSchema({ name: seo.title, description: seo.description, path: seo.path })} />
-      {/* Hero: one full-bleed photograph, the brand promise, two paths. */}
+      {/* Hero: one full-bleed drone loop, the brand promise, two paths. */}
       <section aria-labelledby="hero-title" className="relative flex min-h-[100svh] items-end overflow-hidden">
-        <Media asset={media.heroPhoto} fill labelTop priority sizes="100vw" className="!absolute" imgClassName="object-[70%_center]" />
+        <Media asset={media.hero} fill labelTop priority sizes="100vw" className="!absolute" imgClassName="object-[70%_center]" />
         <div
           aria-hidden="true"
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, rgb(12 12 12 / 0.8) 0%, rgb(12 12 12 / 0.35) 55%, rgb(12 12 12 / 0) 100%), linear-gradient(180deg, rgb(12 12 12 / 0.45) 0%, rgb(12 12 12 / 0) 30%, rgb(12 12 12 / 0.85) 100%)",
+              "linear-gradient(90deg, rgb(12 12 12 / 0.85) 0%, rgb(12 12 12 / 0.5) 55%, rgb(12 12 12 / 0.15) 100%), linear-gradient(180deg, rgb(12 12 12 / 0.7) 0%, rgb(12 12 12 / 0.1) 25%, rgb(12 12 12 / 0.25) 55%, rgb(12 12 12 / 0.85) 100%)",
           }}
         />
         <div className="shell relative z-10 pb-20 pt-40 md:pb-28">
-          <p className="meta rec mb-6">
+          <p className="meta rec mb-6 text-ivory/85">
             {site.city}, {site.region} · Sports film, editing and photography
           </p>
           <h1 id="hero-title" className="display-xl max-w-[12ch]">

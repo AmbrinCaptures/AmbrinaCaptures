@@ -62,14 +62,20 @@ export default function AboutPage() {
           </Reveal>
           <Reveal className="space-y-6 text-[1.125rem] leading-relaxed md:col-span-6 md:col-start-7" delay={0.08}>
             <p>
-              I learned early how quickly the details of a person can slip away. After losing someone close to me, the photos
-              and videos we had became the most valuable things I owned. Not because they were beautiful, but because they held
-              what memory couldn&apos;t.
+              A feeling can mean nothing, or it can turn into something you chase forever. From the final buzzer to a family
+              photoshoot, I know what these seemingly simple moments are worth.
             </p>
             <p>
-              That changed how I work. When I film a game, a season or an athlete, I&apos;m making something for today&apos;s
-              audience and for the person who will watch it years from now. The athlete after the last game. The parent in the
-              stands. The kid who grows up to see what they did.
+              In 2022, in my junior year of high school and a week before my 17th birthday, my older brother passed away. In that
+              moment, every photo, every video and every voicemail meant more than any amount of money ever could.
+            </p>
+            <p>
+              I took the pain of losing him and turned it into my mission: to capture memories for the emotion they hold. Six
+              months later I bought my first camera and filmed everything I could.
+            </p>
+            <p>
+              Now I&apos;m a junior in college, interning with the Phoenix Suns, and building a life around creating memories and
+              capturing them for others.
             </p>
           </Reveal>
         </div>

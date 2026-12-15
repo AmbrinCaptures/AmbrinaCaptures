@@ -58,11 +58,12 @@ const img = (alt: string, width: number, height: number, note?: string, src?: st
 });
 
 export const media = {
-  heroPhoto: img(
-    "Your best game-day photograph",
-    2560,
-    1440,
-    "Your home page photo: one strong, wide frame, 2560×1440 (16:9). Keep the subject right of center; the headline sits on the left.",
+  /** Home page opening: a silent drone loop. Swap for a still with img(...) any time. */
+  hero: clip(
+    "hero-aerial-loop",
+    "Drone shot of a team gathered on a desert hilltop at sunset above a Phoenix-area neighborhood",
+    1600,
+    900,
   ),
 
   founderPortrait: img(

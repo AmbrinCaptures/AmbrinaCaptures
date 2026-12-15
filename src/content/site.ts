@@ -53,11 +53,10 @@ export const credibility = {
     title: "Staff and production roles",
     note: "Work done as part of these organizations' own teams.",
     items: [
-      { name: "Phoenix Suns", detail: "Video content editing" },
-      { name: "Phoenix Mercury", detail: "Video content editing" },
+      { name: "Phoenix Suns", detail: "Videography and editing" },
       {
         name: "Grand Canyon University Athletics",
-        detail: "Videography and editing across 18 NCAA Division I programs, including men's basketball",
+        detail: "Videography and editing across 18 NCAA Division I programs, including men's basketball, 2025–2026",
       },
     ],
   },
@@ -68,7 +67,7 @@ export const credibility = {
       { name: "Nike EYBL Girls", detail: "Videography and same-day editing" },
       { name: "Section 7", detail: "Videography and daily recaps" },
       { name: "HoopHall West", detail: "Highlights and game footage" },
-      { name: "Pro Bowl", detail: "Event production" },
+      { name: "Pro Bowl", detail: "Videography focused on crowd emotion" },
     ],
   },
   clients: {
@@ -77,7 +76,7 @@ export const credibility = {
     items: [
       { name: "Phoenix College Women's Basketball", detail: "Game recaps and photography" },
       { name: "Mountain Ridge Flag Football", detail: "Content, recaps and camp promotion" },
-      { name: "WNBA trainers", detail: "Promotional content" },
+      { name: "Elijah Knox", detail: "Videography and photography for the WNBA trainer, now a high school coach" },
     ],
   },
   recognition: "Work featured on ESPN and SportsCenter.",
