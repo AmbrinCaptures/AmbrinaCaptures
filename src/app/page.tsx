@@ -69,7 +69,7 @@ export default function Home() {
               again.
             </p>
             <p className="meta mt-4 text-ivory/80">
-              Videographer and editor with the Phoenix Suns · {credibility.recognition.replace(/\.$/, "")}
+              Videographer and editor intern with the Phoenix Suns · {credibility.recognition.replace(/\.$/, "")}
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link href="/contact?path=project" className="btn-solid">
