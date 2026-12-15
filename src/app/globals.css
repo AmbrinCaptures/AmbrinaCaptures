@@ -217,3 +217,12 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Home opening portrait: soft edges and a gentle grade so it sits inside the drone shot instead of on top of it. */
+.hero-portrait {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 70%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent), linear-gradient(to bottom, transparent, #000 14%, #000 70%, transparent);
+  mask-composite: intersect;
+  filter: saturate(0.78) sepia(0.12) brightness(0.92) contrast(1.04);
+}

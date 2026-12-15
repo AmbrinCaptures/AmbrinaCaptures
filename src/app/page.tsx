@@ -19,7 +19,7 @@ const seo = {
 
 export const metadata: Metadata = pageMetadata({ ...seo, absoluteTitle: true });
 
-/** The home page stays short: the promise and the person behind it, then what I can make for you. Everything else has its own page. */
+/** The home page stays short: the promise and the person behind it, then what I can capture for you. Everything else has its own page. */
 export default function Home() {
   // The hero video waits for the browser; its poster frame is the first thing people see.
   if (media.hero.kind === "video" && media.hero.poster) preload(media.hero.poster, { as: "image", fetchPriority: "high" });
@@ -44,7 +44,7 @@ export default function Home() {
         <div className="shell relative z-10 grid gap-10 pb-20 pt-32 md:grid-cols-12 md:items-end md:pb-28 md:pt-40">
           {/* The person behind the camera, first thing on the page. */}
           <figure className="order-2 w-48 sm:w-56 md:col-span-4 md:col-start-9 md:w-full">
-            <div className="shadow-2xl shadow-black/50">
+            <div className="hero-portrait">
               <Media asset={media.founderPortrait} priority sizes="(min-width: 768px) 30vw, 224px" />
             </div>
             <figcaption className="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -76,12 +76,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* What I can make for you: one real sample and one booking link per service. */}
+      {/* What I can capture for you: one real sample and one booking link per service. */}
       <section id="services" aria-labelledby="services-title" className="shell scroll-mt-24 py-24 md:py-32">
         <Reveal className="mb-14 max-w-2xl">
           <p className="meta rec mb-5">What I do</p>
           <h2 id="services-title" className="display-lg">
-            What I can make <span className="feel font-normal">for you.</span>
+            What I can capture <span className="feel font-normal">for you.</span>
           </h2>
           <p className="mt-6 text-[1.125rem] leading-relaxed text-ivory/85">
             Pick what you need and tell me a little about it. I&apos;ll send back a plan and a quote that fits.

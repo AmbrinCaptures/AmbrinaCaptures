@@ -1,7 +1,7 @@
 import { clip, type MediaAsset } from "./media";
 
 /**
- * "What I can make for you" on the home page.
+ * "What I can capture for you" on the home page.
  * Each service shows one real sample and its own booking link. `type` is a
  * key of projectTypeLinks in src/lib/inquiry.ts, so the contact form opens
  * with that project type chosen.
@@ -54,7 +54,7 @@ export const services: Service[] = [
     text: "Clean, confident headshots for your business, your team page or LinkedIn.",
     cta: "Book headshots",
     type: "headshots",
-    media: photo("headshot", "A smiling woman in glasses and a black top, photographed in a modern kitchen"),
+    media: photo("headshot-sofa", "A smiling woman in a black top relaxing on a cream sofa"),
     sample: "Headshot session",
   },
   {

@@ -65,7 +65,7 @@ stay hidden until their `status` is "published". Add media only where you have i
 | Section 7 recap film | `media.section7Recap`, Work |
 | Suns pregame, dunks, bench loops | Work; pregame is also the Suns cover |
 | Section 7 loop | Section 7 cover |
-| Mixtape, Wilson, family, headshot and portrait samples | `src/content/services.ts`, home "What I can make for you" |
+| Mixtape, Wilson, family, headshot and portrait samples | `src/content/services.ts`, home "What I can capture for you" |
 
 Before you add footage or photos from the Suns, GCU, Nike EYBL, Section 7, HoopHall West or the Pro Bowl,
 confirm you have permission to show it in your portfolio. Do not add team or league logos unless you have written permission.
