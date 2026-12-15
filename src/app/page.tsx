@@ -26,7 +26,8 @@ export default function Home() {
   const experience = [...credibility.staff.items, ...credibility.events.items].map((i) =>
     i.name === "Grand Canyon University Athletics" ? "GCU Athletics" : i.name,
   );
-  const selected = featuredProjects.slice(0, 3);
+  // Only projects with a photo or clip appear here.
+  const selected = featuredProjects.filter((p) => p.cover).slice(0, 3);
 
   return (
     <>
@@ -120,13 +121,13 @@ export default function Home() {
             All work <span className="arrow" aria-hidden="true">→</span>
           </Link>
         </div>
-        <ul className="grid gap-12 md:grid-cols-3 md:gap-8">
+        <ul className={`grid gap-12 md:gap-8 ${selected.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
           {selected.map((p, i) => {
             const body = (
               <>
-                <div className="relative aspect-[4/5] overflow-hidden">
+                <div className={`relative aspect-[4/5] overflow-hidden ${selected.length === 2 ? "md:aspect-[4/3]" : ""}`}>
                   <div className="absolute inset-0 transition-transform duration-[1.4s] ease-[var(--ease-film)] group-hover:scale-[1.03]">
-                    <Media asset={p.cover} fill sizes="(min-width: 768px) 30vw, 100vw" />
+                    {p.cover ? <Media asset={p.cover} fill sizes="(min-width: 768px) 30vw, 100vw" /> : null}
                   </div>
                 </div>
                 <p className="meta mt-5">

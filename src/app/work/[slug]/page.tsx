@@ -9,7 +9,7 @@ import { FrameReveal, LineReveal, Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/content/site";
 
-/** One page per project that has a case study (draft or published). */
+/** One page per project with a case study; drafts answer 404 until published. */
 export function generateStaticParams() {
   return publishedProjects.filter((p) => p.caseStudy).map((p) => ({ slug: p.slug }));
 }
@@ -17,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const p = getProject(slug);
-  if (!p?.caseStudy) return {};
+  if (!p?.caseStudy || !hasLiveCaseStudy(p)) return {};
   return pageMetadata({
     title: `${p.title} Case Study`,
     description: p.summary,
@@ -66,7 +66,7 @@ function DeliverableBlock({ d }: { d: Deliverable }) {
 export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
   const { slug } = await params;
   const p = getProject(slug);
-  if (!p?.caseStudy) notFound();
+  if (!p?.caseStudy || !hasLiveCaseStudy(p)) notFound();
   const cs = p.caseStudy;
   const draft = cs.status === "draft";
   const results = cs.results.filter((r) => r.verified);
@@ -230,7 +230,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           {related.map((r) => {
             const inner = (
               <>
-                <Media asset={r.cover} sizes="(min-width: 768px) 33vw, 100vw" />
+                {r.cover ? <Media asset={r.cover} sizes="(min-width: 768px) 33vw, 100vw" /> : null}
                 <p className="display-sm mt-5">{r.title}</p>
                 <p className="meta mt-2">
                   {r.relationship} · {r.disciplines.join(", ")}

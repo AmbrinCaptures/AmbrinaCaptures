@@ -8,10 +8,9 @@ import { clip, sizes, type ImageAsset, type MediaAsset } from "./media";
  *   coverage are not AmbrinaCaptures clients.
  * - Only add results you can verify. Results with `verified: false` are
  *   stored but never shown.
- * - A case study page is built for every project that has `caseStudy`.
- *   While `status` is "draft" the page shows labeled placeholders, is
- *   hidden from search engines and is not linked from the site. Set it to
- *   "published" once the real copy and media are in.
+ * - A project's `cover` is optional. Without one it shows as text only.
+ * - A case study page goes live only when `caseStudy.status` is
+ *   "published". Drafts are kept here for later and are not shown at all.
  * - Set `published: false` to keep a project out of the site entirely.
  */
 
@@ -60,26 +59,15 @@ export type Project = {
   year?: string;
   location?: string;
   summary: string;
-  cover: MediaAsset;
+  /** Photo or clip for the project. Leave out and the project shows as text only. */
+  cover?: MediaAsset;
   /** Position in the home page's Selected Work (1 = first). */
   featured?: number;
   published: boolean;
   caseStudy?: CaseStudy;
 };
 
-const cover = (title: string, note?: string): ImageAsset => ({
-  kind: "image",
-  alt: `${title}, project still`,
-  ...sizes.cover,
-  note: note ?? "Strongest single frame from this project, 2400×1350 (16:9).",
-});
 
-const portrait = (title: string, note?: string): ImageAsset => ({
-  kind: "image",
-  alt: `${title}, portrait still`,
-  ...sizes.portrait,
-  note: note ?? "Vertical frame from this project, 1600×2000 (4:5).",
-});
 
 const bts = (title: string, n: number): ImageAsset[] =>
   Array.from({ length: n }, (_, i) => ({
@@ -108,7 +96,6 @@ export const projects: Project[] = [
     location: "National",
     summary:
       "Traveling the circuit to film elite girls' basketball, with short-form social content and game coverage delivered the same day.",
-    cover: cover("Nike EYBL Girls"),
     featured: 3,
     published: true,
     caseStudy: {
@@ -145,7 +132,6 @@ export const projects: Project[] = [
     location: "Phoenix",
     summary:
       "Videography and editing across 18 NCAA Division I programs, including content production for men's basketball.",
-    cover: cover("Grand Canyon University Athletics"),
     featured: 4,
     published: true,
   },
@@ -160,7 +146,6 @@ export const projects: Project[] = [
     location: "Phoenix",
     summary:
       "Game recaps and complete photographic coverage of the women's program, used for promotion and team documentation.",
-    cover: portrait("Phoenix College Women's Basketball"),
     featured: 5,
     published: true,
     caseStudy: {
@@ -184,7 +169,6 @@ export const projects: Project[] = [
     location: "Phoenix",
     summary:
       "An ongoing content partnership: game recaps, game-day graphics, season photography and promotion for the program's camps.",
-    cover: cover("Mountain Ridge Flag Football"),
     published: true,
     caseStudy: {
       status: "draft",
@@ -222,7 +206,6 @@ export const projects: Project[] = [
     disciplines: ["Sports storytelling"],
     role: "Videographer",
     summary: "Highlights and game footage from elite basketball competition, delivered to the event's media team.",
-    cover: cover("HoopHall West"),
     published: true,
   },
   {
@@ -233,7 +216,6 @@ export const projects: Project[] = [
     disciplines: ["Sports storytelling"],
     role: "Videographer",
     summary: "Videography on site at the Pro Bowl, focused on capturing the emotion in the crowd.",
-    cover: cover("Pro Bowl"),
     published: true,
   },
   {
@@ -246,7 +228,6 @@ export const projects: Project[] = [
     year: "2024",
     location: "Mesa, Arizona",
     summary: "Weekly game recaps capturing Friday night football for the team and its community.",
-    cover: cover("East Mark Football"),
     published: true,
   },
   {
@@ -258,7 +239,6 @@ export const projects: Project[] = [
     disciplines: ["Documentary"],
     role: "Director and editor",
     summary: "An independent sports documentary.",
-    cover: cover("Documentary"),
     published: false,
   },
 ];

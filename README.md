@@ -49,22 +49,23 @@ A case study page is built from `caseStudy` in `projects.ts`:
 
 To hide a project entirely, set `published: false`.
 
-## Replacing placeholders (asset checklist)
+## Photos and video
 
-Any image or video without a `src` shows a labeled placeholder with its recommended size. To replace one:
-put the file in `public/media/`, set `src: "/media/file-name.jpg"`, and set `width` and `height` to the file's real pixel size.
-Export JPG at about 80% quality. The site resizes and converts images automatically.
+Nothing on the site waits for a photo: a project without a `cover` shows as text only, and draft case studies
+stay hidden until their `status` is "published". Add media only where you have it.
 
-| Asset | Where | Size | Notes |
-| --- | --- | --- | --- |
-| Home page opening | `media.hero` | 1600×900 drone loop (in place) | Swap for another clip with `clip(...)` or a still with `img(...)`; the headline sits on the left |
-| Founder portrait | `media.founderPortrait` | 1600×2000 (4:5) | Currently your courtside photo at low resolution. Replace with an editorial portrait |
-| Founder at work | `media.founderAtWork` | 1600×2000 (4:5) | Behind the camera, on the sideline, editing |
-| Manifesto image | `media.manifestoStill` | 2400×1350 (16:9) | A quiet, human frame: an embrace, an empty gym, a parent in the stands |
-| Project covers | each project's `cover` | 2400×1350 (16:9), or 1600×2000 (4:5) where it says portrait | Strongest single frame from the project |
-| Case study openers | `caseStudy.hero` | 2560×1440 (16:9) image or video | Full-screen opening |
-| Behind the scenes | `caseStudy.bts` | 1600×1200 (4:3) | Two or three per case study |
-| Deliverables | `caseStudy.deliverables` | Vimeo/YouTube embeds or images | Final films and photos |
+- **Video clip**: put `name.mp4` and a `name.jpg` poster frame in `public/media/video/`, then use `clip("name", alt, width, height)`.
+- **Photo**: put it in `public/media/`, then use `{ kind: "image", src: "/media/file.jpg", alt, width, height }` with its real pixel size.
+  Export JPG at about 80% quality; the site resizes it.
+
+| In place now | Where |
+| --- | --- |
+| Drone loop | `media.hero`, home page opening |
+| Studio portrait | `media.founderPortrait`, home and About (a full-size original would look sharper) |
+| Flag football loop | `media.manifestoStill`, About |
+| Section 7 recap film | `media.section7Recap`, Work |
+| Suns pregame, dunks, bench loops | Work; pregame is also the Suns cover |
+| Section 7 loop | Section 7 cover |
 
 Before you add footage or photos from the Suns, GCU, Nike EYBL, Section 7, HoopHall West or the Pro Bowl,
 confirm you have permission to show it in your portfolio. Do not add team or league logos unless you have written permission.

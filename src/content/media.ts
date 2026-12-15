@@ -74,12 +74,6 @@ export const media = {
     "/media/founder-portrait.jpg",
   ),
 
-  founderAtWork: img(
-    "Ambrina filming from the baseline",
-    1600,
-    2000,
-    "Behind-the-scenes portrait of you working, 1600×2000 (4:5).",
-  ),
 
   manifestoStill: clip("manifesto-loop", "A coach and player embrace on a football field at golden hour", 1280, 720),
 
@@ -96,7 +90,6 @@ export const media = {
   sunsDunks: clip("suns-dunks-loop", "Phoenix Suns game action and a dunk", 960, 540),
   sunsBench: clip("suns-bench-loop", "A Phoenix Suns player on the bench before a game", 960, 540),
 
-  ogImage: img("AmbrinaCaptures", 1200, 630, "Social share image, 1200×630."),
 } as const;
 
 /** Recommended sizes for project media, used by projects.ts */

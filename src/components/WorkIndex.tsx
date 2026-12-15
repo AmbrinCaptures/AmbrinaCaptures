@@ -8,8 +8,9 @@ import { Media } from "@/components/Media";
 
 /**
  * The full portfolio as an editorial index: large titles in a list, with a
- * floating frame that previews each project on hover (mouse only). On touch
- * screens every row shows its own frame instead.
+ * floating frame that previews a project's cover on hover (mouse only). On
+ * touch screens a row shows its cover instead. Projects without a cover are
+ * text only.
  */
 export function WorkIndex({ projects }: { projects: Project[] }) {
   const reduce = useReducedMotion();
@@ -58,9 +59,11 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
           const live = hasLiveCaseStudy(p);
           const Row = (
             <div className="grid gap-5 py-7 md:grid-cols-12 md:items-baseline md:gap-8 md:py-9">
-              <div className="md:hidden">
-                <Media asset={p.cover} sizes="100vw" />
-              </div>
+              {p.cover ? (
+                <div className="md:hidden">
+                  <Media asset={p.cover} sizes="100vw" />
+                </div>
+              ) : null}
               <h2 className="display-md transition-colors md:col-span-6 md:text-ivory/80 md:group-hover:text-ivory">{p.title}</h2>
               <p className="text-[0.9375rem] md:col-span-3">
                 {p.organization}
@@ -77,7 +80,7 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
             </div>
           );
           return (
-            <li key={p.slug} className="group border-b border-line" onPointerEnter={(e) => e.pointerType === "mouse" && setHover(p)}>
+            <li key={p.slug} className="group border-b border-line" onPointerEnter={(e) => e.pointerType === "mouse" && setHover(p.cover ? p : null)}>
               {live ? (
                 <Link href={`/work/${p.slug}`} className="block">
                   {Row}
@@ -110,7 +113,7 @@ export function WorkIndex({ projects }: { projects: Project[] }) {
                 transition={{ duration: 0.45, ease: [0.22, 0.7, 0.16, 1] }}
                 className="shadow-2xl shadow-black/60"
               >
-                <Media asset={hover.cover} sizes="340px" />
+                {hover.cover ? <Media asset={hover.cover} sizes="340px" /> : null}
                 <p className="meta bg-ink/90 px-3 py-2">{hover.summary}</p>
               </motion.div>
             ) : null}
