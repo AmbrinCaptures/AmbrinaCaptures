@@ -287,3 +287,32 @@ p {
     transform: none;
   }
 }
+
+/* Home hero headline: capped a little below display-xl so "Preserving" always fits its column. */
+.hero-title {
+  font-size: clamp(3.25rem, 9.2vw, 9.25rem);
+}
+
+/* Home hero on short laptop screens: size by height too, so the headline, text and buttons all fit on screen. */
+@media (min-width: 768px) and (max-height: 920px) {
+  .hero-grid {
+    padding-top: 6.5rem;
+    padding-bottom: 2.75rem;
+  }
+  .hero-title {
+    font-size: clamp(3.25rem, min(9.2vw, 13.5svh), 9.25rem);
+  }
+  .hero-eyebrow {
+    margin-bottom: 1.25rem;
+  }
+  .hero-sub {
+    margin-top: 1.25rem;
+    font-size: clamp(1.125rem, 2.6svh, 1.5rem);
+  }
+  .hero-ctas {
+    margin-top: 1.5rem;
+  }
+  .hero-figure {
+    max-width: 34svh;
+  }
+}

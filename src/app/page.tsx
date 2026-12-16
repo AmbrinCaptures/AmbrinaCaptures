@@ -44,9 +44,9 @@ export default function Home() {
               "linear-gradient(90deg, rgb(12 12 12 / 0.85) 0%, rgb(12 12 12 / 0.5) 55%, rgb(12 12 12 / 0.15) 100%), linear-gradient(180deg, rgb(12 12 12 / 0.7) 0%, rgb(12 12 12 / 0.1) 25%, rgb(12 12 12 / 0.25) 55%, rgb(12 12 12 / 0.85) 100%)",
           }}
         />
-        <div className="shell relative z-10 grid gap-10 pb-20 pt-32 md:grid-cols-12 md:items-end md:pb-28 md:pt-40">
+        <div className="hero-grid shell relative z-10 grid gap-10 pb-20 pt-32 md:grid-cols-12 md:items-end md:pb-28 md:pt-40">
           {/* The person behind the camera, first thing on the page. */}
-          <figure className="order-2 w-44 justify-self-end sm:w-52 md:col-span-3 md:col-start-10 md:w-full">
+          <figure className="hero-figure order-2 w-44 justify-self-end sm:w-52 md:col-span-3 md:col-start-10 md:w-full">
             <div className="hero-portrait md:translate-x-[min(4vw,3rem)]">
               <Media asset={media.founderPortrait} priority sizes="(min-width: 768px) 22vw, 208px" />
             </div>
@@ -57,21 +57,21 @@ export default function Home() {
               </Link>
             </figcaption>
           </figure>
-          <div className="order-1 md:col-span-7">
+          <div className="order-1 md:col-span-8">
             <p className="hero-eyebrow rec mb-7">
               {site.city} sports videographer, editor <span className="whitespace-nowrap">and photographer</span>
             </p>
-            <h1 id="hero-title" className="display-xl max-w-[12ch]">
+            <h1 id="hero-title" className="hero-title display-xl max-w-[13ch]">
               <LineReveal lines={["Preserving", <>how it <span className="feel font-normal">felt.</span></>]} />
             </h1>
-            <p className="mt-8 max-w-[34rem] text-[1.25rem] font-medium leading-snug text-ivory md:text-[1.5rem]">
+            <p className="hero-sub mt-8 max-w-[34rem] text-[1.25rem] font-medium leading-snug text-ivory md:text-[1.5rem]">
               From the final buzzer to the family photo, I film, edit and photograph the moments you&apos;ll want to feel
               again.
             </p>
             <p className="meta mt-4 text-ivory/80">
               Videographer and editor intern with the Phoenix Suns · {credibility.recognition.replace(/\.$/, "")}
             </p>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="hero-ctas mt-10 flex flex-wrap gap-3">
               <Link href="/contact?path=project" className="btn-solid">
                 Start a project <span className="arrow" aria-hidden="true">→</span>
               </Link>
