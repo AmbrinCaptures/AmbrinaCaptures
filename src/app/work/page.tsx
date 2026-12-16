@@ -13,7 +13,7 @@ import { JsonLd } from "@/components/JsonLd";
 const seo = {
   title: "Sports Video & Photography Portfolio",
   description:
-    "Basketball films, game recaps, event coverage and photography I've shot and edited, from my work with Nike EYBL Girls, the Phoenix Suns and GCU Athletics to independent clients of AmbrinaCaptures.",
+    "Basketball films, recaps and photos I've shot and edited, from Nike EYBL Girls, the Phoenix Suns and GCU Athletics to my own independent clients.",
   path: "/work",
 };
 

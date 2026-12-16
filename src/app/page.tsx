@@ -14,7 +14,7 @@ import { services } from "@/content/services";
 const seo = {
   title: "Phoenix Sports Videographer & Photographer | AmbrinaCaptures",
   description:
-    "I'm Ambrina Zahara, a Phoenix filmmaker and the founder of AmbrinaCaptures, my independent, woman-owned production company: sports and athlete films, brand video, editing, family photos, headshots and portraits.",
+    "I'm Ambrina Zahara, a Phoenix sports videographer, editor and photographer. Athlete and brand films, editing, family photos, headshots and portraits.",
   path: "/",
 };
 

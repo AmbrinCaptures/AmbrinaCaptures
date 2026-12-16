@@ -12,7 +12,7 @@ import { JsonLd } from "@/components/JsonLd";
 const seo = {
   title: "About Ambrina Zahara, Phoenix Sports Videographer",
   description:
-    "I'm Ambrina Zahara: a Phoenix sports filmmaker, editor and photographer in professional, collegiate and women's basketball, and the founder of AmbrinaCaptures, my woman-owned production company.",
+    "I'm Ambrina Zahara, a Phoenix sports filmmaker, editor and photographer, and the founder of AmbrinaCaptures, my woman-owned production company.",
   path: "/about",
 };
 

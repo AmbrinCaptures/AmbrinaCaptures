@@ -9,9 +9,9 @@ import { pageMetadata, pageSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 
 const seo = {
-  title: "Sports Video Production Services in Phoenix, Arizona",
+  title: "Sports Video & Photography Services in Phoenix",
   description:
-    "Sports and athletics films, commercial and brand video, post-production, and portrait and lifestyle photography from my woman-owned production company in Phoenix, Arizona. Available nationwide.",
+    "Sports and athlete films, brand video, editing, and family and portrait photography from my woman-owned production company in Phoenix, Arizona.",
   path: "/capabilities",
 };
 
