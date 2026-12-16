@@ -199,14 +199,29 @@ export const projects: Project[] = [
     location: "Phoenix",
     summary:
       "An ongoing content partnership: game recaps, game-day graphics, season photography and promotion for the program's camps.",
+    cover: clip("ridge-loop", "A Mountain Ridge flag football player holding a ball on a hilltop at sunset above Phoenix", 960, 540),
     published: true,
     caseStudy: {
-      status: "draft",
-      hero: heroFor("Mountain Ridge Flag Football"),
-      scope: ["20+ game recaps", "Game-day graphics", "Game and season photography", "Camp promotion"],
+      status: "published",
+      hero: clip("ridge-hero-loop", "Mountain Ridge flag football players at sunset on a hilltop above Phoenix, then game action under the lights", 1600, 900),
+      overview:
+        "I've been Mountain Ridge Flag Football's content manager, director and editor since 2022, hired directly through AmbrinaCaptures. Each season I cover the games, shoot the team, and make the recaps, game-day graphics and camp promotion the program shares. The 2026 season hype video below brings it together: player portraits at sunset on the hill, game action under the lights, and the team together.",
+      scope: ["20+ game recaps", "Game-day graphics", "Game and season photography", "Camp promotion", "Season hype video"],
       responsibilities: ["Content strategy", "Directing", "Editing", "Photography"],
-      deliverables: [{ title: "Camp promo" }, { title: "Game recap" }],
-      bts: bts("Mountain Ridge Flag Football", 3),
+      deliverables: [
+        {
+          title: "2026 season hype video (sound on)",
+          asset: {
+            kind: "video",
+            src: "/media/video/ridge-hype-2026.mp4",
+            poster: "/media/video/ridge-hype-2026.jpg",
+            alt: "Mountain Ridge flag football 2026 hype video: player portraits at sunset, night game action and team celebrations",
+            width: 1280,
+            height: 720,
+          },
+        },
+      ],
+      bts: [],
       results: [
         // From Ambrina's résumé. Confirm with the program, then set verified: true.
         { label: "Camp enrollment", value: "+35%", verified: false, source: "Program records" },
