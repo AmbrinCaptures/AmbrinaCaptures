@@ -157,7 +157,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         </div>
       </section>
 
-      {/* Thinking: challenge and approach */}
+      {/* Thinking: challenge and approach. Published pages leave it out until there is something real to say. */}
+      {draft || cs.challenge || cs.approach ? (
       <section aria-label="Creative thinking" className="on-ivory bg-ivory text-ink">
         <div className="shell grid gap-16 py-24 md:grid-cols-2 md:gap-20 md:py-32">
           <Reveal>
@@ -176,6 +177,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </Reveal>
         </div>
       </section>
+      ) : null}
 
       {/* Final deliverables */}
       <section aria-labelledby="deliverables" className="shell py-24 md:py-32">

@@ -99,15 +99,30 @@ export const projects: Project[] = [
     location: "National",
     summary:
       "Traveling the Nike EYBL Girls circuit, focused on player mixtapes and content for the Dick's Sporting Goods sponsorship.",
+    cover: clip("eybl-loop", "Girls' basketball players in pink and red uniforms battling for the ball at a Nike EYBL session", 540, 960),
     featured: 3,
     published: true,
     caseStudy: {
-      status: "draft",
-      hero: heroFor("Nike EYBL Girls"),
-      scope: ["Player mixtapes", "Dick's Sporting Goods sponsorship content"],
+      status: "published",
+      hero: clip("eybl-hero-loop", "Girls' basketball players running the floor at a Nike EYBL session in Las Vegas", 1080, 608),
+      overview:
+        "I traveled the Nike EYBL Girls circuit as a videographer and editor. My focus was player mixtapes and content for the Dick's Sporting Goods sponsorship: filming the games and the celebrations, then cutting them into edits players could share. The reel below is one I shot and edited from the circuit.",
+      scope: ["Player mixtapes", "Dick's Sporting Goods sponsorship content", "Event reel"],
       responsibilities: ["Filming on site", "Editing"],
-      deliverables: [{ title: "Featured edit" }, { title: "Social cutdowns" }],
-      bts: bts("Nike EYBL Girls", 3),
+      deliverables: [
+        {
+          title: "EYCL x EYBL reel (sound on)",
+          asset: {
+            kind: "video",
+            src: "/media/video/eybl-reel.mp4",
+            poster: "/media/video/eybl-reel.jpg",
+            alt: "Vertical reel of girls' basketball games, celebrations and team moments on the Nike EYBL circuit",
+            width: 720,
+            height: 1280,
+          },
+        },
+      ],
+      bts: [],
       results: [],
     },
   },
