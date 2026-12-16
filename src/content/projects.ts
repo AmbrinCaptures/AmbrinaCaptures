@@ -198,15 +198,15 @@ export const projects: Project[] = [
     year: "2022–present",
     location: "Phoenix",
     summary:
-      "An ongoing content partnership: game recaps, game-day graphics, season photography and promotion for the program's camps.",
+      "An ongoing content partnership: game recaps, season photography and promotion for the program's camps.",
     cover: clip("ridge-loop", "A Mountain Ridge flag football player holding a ball on a hilltop at sunset above Phoenix", 960, 540),
     published: true,
     caseStudy: {
       status: "published",
       hero: clip("ridge-hero-loop", "Mountain Ridge flag football players at sunset on a hilltop above Phoenix, then game action under the lights", 1600, 900),
       overview:
-        "I've been Mountain Ridge Flag Football's content manager, director and editor since 2022, hired directly through AmbrinaCaptures. Each season I cover the games, shoot the team, and make the recaps, game-day graphics and camp promotion the program shares. The 2026 season hype video below brings it together: player portraits at sunset on the hill, game action under the lights, and the team together.",
-      scope: ["20+ game recaps", "Game-day graphics", "Game and season photography", "Camp promotion", "Season hype video"],
+        "I've been Mountain Ridge Flag Football's content manager, director and editor since 2022, hired directly through AmbrinaCaptures. Each season I cover the games, shoot the team, and make the recaps and camp promotion the program shares. The 2026 season hype video below brings it together: player portraits at sunset on the hill, game action under the lights, and the team together.",
+      scope: ["20+ game recaps", "Game and season photography", "Camp promotion", "Season hype video"],
       responsibilities: ["Content strategy", "Directing", "Editing", "Photography"],
       deliverables: [
         {
