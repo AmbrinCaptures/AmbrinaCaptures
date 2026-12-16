@@ -135,7 +135,7 @@ export const projects: Project[] = [
     role: "Videographer and editor",
     location: "Phoenix",
     summary: "Videography and editing as an intern inside the Phoenix Suns' own content team.",
-    cover: clip("suns-pregame-loop", "Black-and-white pregame warmups on an NBA court", 600, 800),
+    cover: clip("suns-dunks-loop", "Phoenix Suns game action and a dunk", 960, 540),
     featured: 1,
     published: true,
   },
@@ -150,6 +150,7 @@ export const projects: Project[] = [
     location: "Phoenix",
     summary:
       "Videography and editing across all 18 NCAA Division I programs, including content production for men's basketball.",
+    cover: clip("gcu-pregame-loop", "Black-and-white pregame warmups for GCU men's basketball", 600, 800),
     featured: 4,
     published: true,
   },

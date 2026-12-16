@@ -51,22 +51,26 @@ export default function WorkPage() {
         </Reveal>
       </section>
 
-      {/* Short clips from my internship with the Suns. */}
+      {/* Short clips: a GCU men's basketball pregame edit (employment) and Suns content (internship). */}
       <section aria-labelledby="clips-title" className="shell pb-24 md:pb-32">
         <div className="mb-8 flex flex-wrap items-baseline justify-between gap-4">
           <h2 id="clips-title" className="display-sm">
-            Phoenix Suns clips
+            Game-day clips
           </h2>
-          <p className="meta">Internship · Video content</p>
+          <p className="meta">GCU men&apos;s basketball · Phoenix Suns</p>
         </div>
         <div className="grid gap-4 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <Media asset={media.sunsPregame} sizes="(min-width: 768px) 33vw, 100vw" />
-          </div>
-          <div className="grid gap-4 md:col-span-8 md:content-between">
-            <Media asset={media.sunsDunks} sizes="(min-width: 768px) 66vw, 100vw" />
-            <Media asset={media.sunsBench} sizes="(min-width: 768px) 66vw, 100vw" />
-          </div>
+          <figure className="md:col-span-4">
+            <Media asset={media.gcuPregame} sizes="(min-width: 768px) 33vw, 100vw" />
+            <figcaption className="meta mt-3">GCU men&apos;s basketball · Pregame edit · Employment</figcaption>
+          </figure>
+          <figure className="md:col-span-8">
+            <div className="grid gap-4">
+              <Media asset={media.sunsDunks} sizes="(min-width: 768px) 66vw, 100vw" />
+              <Media asset={media.sunsBench} sizes="(min-width: 768px) 66vw, 100vw" />
+            </div>
+            <figcaption className="meta mt-3">Phoenix Suns · Game and bench content · Internship</figcaption>
+          </figure>
         </div>
       </section>
 

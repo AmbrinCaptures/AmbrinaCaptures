@@ -86,7 +86,7 @@ export const media = {
     width: 1280,
     height: 720,
   } as VideoAsset,
-  sunsPregame: clip("suns-pregame-loop", "Black-and-white pregame warmups on an NBA court", 600, 800),
+  gcuPregame: clip("gcu-pregame-loop", "Black-and-white pregame warmups for GCU men's basketball", 600, 800),
   sunsDunks: clip("suns-dunks-loop", "Phoenix Suns game action and a dunk", 960, 540),
   sunsBench: clip("suns-bench-loop", "A Phoenix Suns player on the bench before a game", 960, 540),
 
