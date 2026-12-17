@@ -79,6 +79,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Where I've worked, as logos; the full breakdown lives on About. */}
+      <WorkedWith />
+
       {/* What I can capture for you: one real sample and one booking link per service. */}
       <section id="services" aria-labelledby="services-title" className="shell scroll-mt-24 py-24 md:py-32">
         <Reveal className="mb-14 max-w-2xl">
@@ -126,8 +129,6 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* Where I've worked, as logos; the full breakdown lives on About. */}
-      <WorkedWith />
 
       <BookingSteps />
 
