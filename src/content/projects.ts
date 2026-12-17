@@ -95,10 +95,10 @@ export const projects: Project[] = [
     relationship: "Event coverage",
     disciplines: ["Sports storytelling", "Campaigns & branded content", "Editing"],
     role: "Videographer and editor",
-    year: "2025",
+    year: "2025 and 2026",
     location: "National",
     summary:
-      "Traveling the Nike EYBL Girls circuit, focused on player mixtapes and content for the Dick's Sporting Goods sponsorship.",
+      "Traveling the Nike EYBL Girls circuit in 2025 and 2026, focused on player mixtapes and content for the Dick's Sporting Goods sponsorship.",
     cover: clip("eybl-loop", "Girls' basketball players in pink and red uniforms battling for the ball at a Nike EYBL session", 540, 960),
     featured: 3,
     published: true,
@@ -106,7 +106,7 @@ export const projects: Project[] = [
       status: "published",
       hero: clip("eybl-hero-loop", "Girls' basketball players running the floor at a Nike EYBL session in Las Vegas", 1080, 608),
       overview:
-        "I traveled the Nike EYBL Girls circuit as a videographer and editor. My focus was player mixtapes and content for the Dick's Sporting Goods sponsorship: filming the games and the celebrations, then cutting them into edits players could share. Below are the circuit reel and a sponsorship piece from the Dick's Sporting Goods lounge, both shot and edited by me.",
+        "I worked the Nike EYBL Girls circuit in 2025 and 2026 as a videographer and editor. My focus was player mixtapes and content for the Dick's Sporting Goods sponsorship: filming the games and the celebrations, then cutting them into edits players could share. Below are the circuit reel and a sponsorship piece from the Dick's Sporting Goods lounge, both shot and edited by me.",
       scope: ["Player mixtapes", "Dick's Sporting Goods sponsorship content", "Event reel"],
       responsibilities: ["Filming on site", "Editing"],
       deliverables: [

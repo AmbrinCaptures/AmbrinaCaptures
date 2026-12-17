@@ -81,7 +81,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           name: p.title,
           description: p.summary,
           creator: { "@id": `${site.url}/#business` },
-          ...(p.year ? { dateCreated: p.year } : {}),
+          ...(p.year ? { dateCreated: p.year.slice(0, 4) } : {}),
           url: `${site.url}/work/${p.slug}`,
         }}
       />
