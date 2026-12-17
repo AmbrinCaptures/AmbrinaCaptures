@@ -6,6 +6,7 @@ import { pageMetadata, pageSchema } from "@/lib/seo";
 import { LineReveal, Reveal } from "@/components/Reveal";
 import { ClosingCta } from "@/components/sections/ClosingCta";
 import { BookingSteps } from "@/components/sections/BookingSteps";
+import { WorkedWith } from "@/components/sections/WorkedWith";
 import { Media } from "@/components/Media";
 import { media } from "@/content/media";
 import { credibility, site } from "@/content/site";
@@ -24,11 +25,6 @@ export const metadata: Metadata = pageMetadata({ ...seo, absoluteTitle: true });
 export default function Home() {
   // The hero video waits for the browser; its poster frame is the first thing people see.
   if (media.hero.kind === "video" && media.hero.poster) preload(media.hero.poster, { as: "image", fetchPriority: "high" });
-  // Nike EYBL leads the list; the rest follow in the order About shows them.
-  const all = [...credibility.staff.items, ...credibility.events.items];
-  const experience = [...all.filter((i) => i.name === "Nike EYBL Girls"), ...all.filter((i) => i.name !== "Nike EYBL Girls")].map((i) =>
-    i.name === "Grand Canyon University Athletics" ? "GCU Athletics" : i.name,
-  );
 
   return (
     <>
@@ -130,19 +126,8 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* Experience in one line; the full breakdown lives on About. */}
-      <section aria-labelledby="experience-strip" className="border-y border-line">
-        <div className="shell flex flex-col gap-4 py-7 md:flex-row md:items-center md:gap-10">
-          <h2 id="experience-strip" className="meta shrink-0">
-            Where I&apos;ve worked
-          </h2>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[0.9375rem] text-ivory/85">
-            {experience.map((name) => (
-              <li key={name}>{name}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {/* Where I've worked, as logos; the full breakdown lives on About. */}
+      <WorkedWith />
 
       <BookingSteps />
 

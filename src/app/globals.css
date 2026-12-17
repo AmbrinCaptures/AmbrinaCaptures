@@ -316,3 +316,146 @@ p {
     max-width: 34svh;
   }
 }
+
+/* "Where I've worked" logo strip (home). White logos that show their colors on hover or focus. */
+.worked {
+  background: var(--color-ink);
+  container-type: inline-size;
+}
+.worked-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4%;
+  padding-block: 2.125rem;
+}
+.worked-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 118%;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  font-size: clamp(1.5rem, 2.35cqw, 2.25rem);
+  white-space: nowrap;
+}
+.worked-title::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 4px;
+  background: var(--color-signal);
+  transform: skew(-15deg);
+  margin-bottom: 13px;
+}
+.worked-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.worked-item {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  outline-offset: 5px;
+}
+.worked-logo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(58px, 6.5cqw, 92px);
+}
+.worked-logo img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 88%;
+  max-width: none;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(1) brightness(1.28);
+  transition: filter 0.25s, transform 0.25s;
+}
+.worked-dark img {
+  filter: brightness(0) invert(1);
+  transform: scale(1.19);
+}
+.worked-solid img {
+  filter: brightness(0) invert(1);
+  width: 77%;
+}
+.worked-white img {
+  filter: none;
+  opacity: 0.9;
+}
+.worked-grid li:nth-child(4) img {
+  height: 85%;
+}
+.worked-item:is(:hover, :focus-visible) img {
+  filter: none;
+  opacity: 1;
+}
+.worked-dark:is(:hover, :focus-visible) img {
+  filter: brightness(0) invert(1);
+  transform: scale(1.25);
+}
+.worked-solid:is(:hover, :focus-visible) img {
+  filter: brightness(1.95);
+}
+.worked-name {
+  font-size: clamp(0.75rem, 1cqw, 0.875rem);
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: center;
+  color: rgb(242 239 232 / 0.75);
+  transition: color 0.25s;
+}
+.worked-item:is(:hover, :focus-visible) .worked-name {
+  color: var(--color-ivory);
+}
+@container (max-width: 960px) {
+  .worked-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    padding-block: 1.75rem;
+  }
+  .worked-title br {
+    display: none;
+  }
+  .worked-title::before {
+    display: inline-block;
+    width: 5px;
+    height: 19px;
+    margin: 0 10px 0 0;
+    vertical-align: -2px;
+  }
+  .worked-grid {
+    width: 100%;
+  }
+}
+@container (max-width: 710px) {
+  .worked-grid {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 28px;
+  }
+  .worked-logo {
+    height: clamp(54px, 15cqw, 80px);
+  }
+}
+@container (max-width: 340px) {
+  .worked-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .worked-logo img,
+  .worked-name {
+    transition: none;
+  }
+}
