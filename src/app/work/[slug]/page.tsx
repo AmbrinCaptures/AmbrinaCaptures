@@ -10,9 +10,12 @@ import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/content/site";
 import { servicesForProject } from "@/content/service-pages";
 
-/** One page per project with a case study; drafts answer 404 until published. */
+/** Every page is built ahead of time. Any other address gets the "page not found" page. */
+export const dynamicParams = false;
+
+/** One page per project with a published case study; drafts answer 404 until then. */
 export function generateStaticParams() {
-  return publishedProjects.filter((p) => p.caseStudy).map((p) => ({ slug: p.slug }));
+  return publishedProjects.filter(hasLiveCaseStudy).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/work/[slug]">): Promise<Metadata> {
