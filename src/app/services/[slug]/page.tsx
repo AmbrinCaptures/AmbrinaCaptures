@@ -9,6 +9,9 @@ import { getServicePage, servicePages } from "@/content/service-pages";
 import { site } from "@/content/site";
 import { pageMetadata, pageSchema } from "@/lib/seo";
 
+/** Every page is built ahead of time. Any other address gets the "page not found" page. */
+export const dynamicParams = false;
+
 /** One page per thing people search for. The words live in src/content/service-pages.ts. */
 export function generateStaticParams() {
   return servicePages.map((s) => ({ slug: s.slug }));

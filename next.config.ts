@@ -1,8 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
   // Addresses from the old Pixieset site, so old search results and links land on the right page.
   async redirects() {
     const to = (destination: string, sources: string[]) =>
@@ -15,7 +13,6 @@ const nextConfig: NextConfig = {
       ...to("/", ["/home", "/blog", "/blog/:path*"]),
     ];
   },
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
