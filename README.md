@@ -22,6 +22,7 @@ Everything you'd normally change lives in `src/content/`. You shouldn't need to 
 | --- | --- |
 | `src/content/site.ts` | Contact email, Instagram, location, navigation, brand lines, the philosophy quote, and the "Trusted inside the game" credibility list |
 | `src/content/projects.ts` | Every project on the Work page and home page, and each case study |
+| `src/content/service-pages.ts` | The search pages at `/services/...`: tournaments, mixtapes, flag football, brand video. The rules for adding one are at the top of the file |
 | `src/content/capabilities.ts` | The four capabilities and the Creative Partnerships roles |
 | `src/content/media.ts` | Showreel, founder portraits and the manifesto image |
 | `src/lib/inquiry.ts` | Booking form options: the two pathways (Start a project, Book a session), project types grouped by category, session length, locations, group size, separate project and session budget ranges, deliverables |

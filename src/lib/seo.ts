@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
+import type { MediaAsset } from "@/content/media";
 
 /**
  * One place for each page's search and sharing details: the title and
@@ -92,4 +93,21 @@ export function pageSchema({
         : []),
     ],
   };
+}
+
+/** Structured data for a film on a page, or nothing for silent loops and photos. */
+export function videoSchema(title: string, asset?: MediaAsset) {
+  if (asset?.kind !== "video" || !asset.src || !asset.poster || !asset.uploaded || !asset.seconds) return [];
+  return [
+    {
+      "@type": "VideoObject",
+      name: title,
+      description: asset.alt,
+      thumbnailUrl: `${site.url}${asset.poster}`,
+      contentUrl: `${site.url}${asset.src}`,
+      uploadDate: `${asset.uploaded}T12:00:00-07:00`,
+      duration: `PT${asset.seconds}S`,
+      creator: businessRef,
+    },
+  ];
 }

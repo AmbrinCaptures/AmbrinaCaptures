@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { brandLines } from "@/content/site";
+import { servicePages } from "@/content/service-pages";
 import { CapabilitiesList } from "@/components/sections/CapabilitiesList";
 import { Partnerships } from "@/components/sections/Partnerships";
 import { ClosingCta } from "@/components/sections/ClosingCta";
@@ -46,6 +47,16 @@ export default function CapabilitiesPage() {
           What AmbrinaCaptures offers
         </h2>
         <CapabilitiesList detailed />
+        <p className="meta mb-4 mt-14">A closer look</p>
+        <ul className="flex flex-wrap gap-x-8 gap-y-3">
+          {servicePages.map((s) => (
+            <li key={s.slug}>
+              <Link href={`/services/${s.slug}`} className="link-arrow">
+                {s.name} <span className="arrow" aria-hidden="true">→</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <Partnerships />

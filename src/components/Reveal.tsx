@@ -21,11 +21,11 @@ export function Reveal({
   const Tag = motion[as];
   if (reduce) {
     const Plain = as;
-    return <Plain className={className}>{children}</Plain>;
+    return <Plain className={`motion-in ${className ?? ""}`}>{children}</Plain>;
   }
   return (
     <Tag
-      className={className}
+      className={`motion-in ${className ?? ""}`}
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -12% 0px" }}
@@ -39,10 +39,10 @@ export function Reveal({
 /** Cinematic wipe for imagery: the frame opens from the bottom like a shutter. */
 export function FrameReveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
+  if (reduce) return <div className={`motion-in ${className ?? ""}`}>{children}</div>;
   return (
     <motion.div
-      className={className}
+      className={`motion-in ${className ?? ""}`}
       initial={{ clipPath: "inset(18% 0% 0% 0%)", opacity: 0.2 }}
       whileInView={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
@@ -61,10 +61,10 @@ export function LineReveal({ lines, className, delay = 0 }: { lines: ReactNode[]
       {lines.map((line, i) => (
         <span key={i} className="block overflow-hidden pb-[0.08em]">
           {reduce ? (
-            <span className="block">{line}</span>
+            <span className="motion-in block">{line}</span>
           ) : (
             <motion.span
-              className="block"
+              className="motion-in block"
               initial={{ y: "105%" }}
               animate={{ y: "0%" }}
               transition={{ duration: 1, ease, delay: delay + i * 0.12 }}

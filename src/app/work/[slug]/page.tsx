@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, pageSchema, videoSchema } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, publishedProjects, relatedProjects, hasLiveCaseStudy, type Deliverable } from "@/content/projects";
@@ -8,6 +8,7 @@ import { ProjectMeta } from "@/components/ProjectMeta";
 import { FrameReveal, LineReveal, Reveal } from "@/components/Reveal";
 import { JsonLd } from "@/components/JsonLd";
 import { site } from "@/content/site";
+import { servicesForProject } from "@/content/service-pages";
 
 /** One page per project with a case study; drafts answer 404 until published. */
 export function generateStaticParams() {
@@ -71,19 +72,31 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const draft = cs.status === "draft";
   const results = cs.results.filter((r) => r.verified);
   const related = relatedProjects(p);
+  const services = servicesForProject(p.slug);
 
   return (
     <article>
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "CreativeWork",
-          name: p.title,
+        data={pageSchema({
+          name: `${p.title} Case Study`,
           description: p.summary,
-          creator: { "@id": `${site.url}/#business` },
-          ...(p.year ? { dateCreated: p.year.slice(0, 4) } : {}),
-          url: `${site.url}/work/${p.slug}`,
-        }}
+          path: `/work/${p.slug}`,
+          crumbs: [
+            { name: "Work", path: "/work" },
+            { name: p.title, path: `/work/${p.slug}` },
+          ],
+          extra: {
+            mainEntity: {
+              "@type": "CreativeWork",
+              name: p.title,
+              description: p.summary,
+              creator: { "@id": `${site.url}/#business` },
+              ...(p.year ? { dateCreated: p.year.slice(0, 4) } : {}),
+              url: `${site.url}/work/${p.slug}`,
+              video: cs.deliverables.flatMap((d) => videoSchema(`${p.title}: ${d.title.replace(" (sound on)", "")}`, d.asset)),
+            },
+          },
+        })}
       />
 
       {draft ? (
@@ -265,6 +278,17 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         <Link href="/contact?path=project" className="btn-solid mt-10">
           Start a project <span className="arrow" aria-hidden="true">→</span>
         </Link>
+        {services.length ? (
+          <ul className="mt-12 flex flex-wrap gap-x-8 gap-y-3">
+            {services.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/services/${s.slug}`} className="link-arrow">
+                  {s.name} <span className="arrow" aria-hidden="true">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </section>
     </article>
   );
