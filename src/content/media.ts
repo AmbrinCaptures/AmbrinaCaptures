@@ -29,6 +29,9 @@ export type VideoAsset = {
   poster?: string;
   /** A silent clip that loops while on screen, with no controls but a pause button. */
   loop?: boolean;
+  /** For films with sound: length in seconds and the day the film went on the site. Tells Google there's a video here. */
+  seconds?: number;
+  uploaded?: string;
   alt: string;
   width: number;
   height: number;
@@ -82,6 +85,8 @@ export const media = {
     kind: "video",
     src: "/media/video/section7-recap.mp4",
     poster: "/media/video/section7-recap.jpg",
+    seconds: 70,
+    uploaded: "2026-12-15",
     alt: "Section 7 basketball showcase recap film",
     width: 1280,
     height: 720,

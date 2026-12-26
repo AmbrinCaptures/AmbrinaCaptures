@@ -65,6 +65,8 @@ export const projectTypeLinks: Record<string, ProjectType> = {
   family: "Family photos",
   headshots: "Headshots",
   portraits: "Portraits",
+  event: "Game or event coverage",
+  team: "Team campaign or season film",
 };
 
 export const sessionLengths = [

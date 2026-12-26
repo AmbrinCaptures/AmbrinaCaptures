@@ -216,6 +216,12 @@
     transition-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+  /* The server sends each animation's starting frame. Without this, headlines stay hidden when motion is reduced. */
+  .motion-in {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
 }
 
 /* Home opening portrait: soft edges and a gentle grade so it sits inside the drone shot instead of on top of it. */
