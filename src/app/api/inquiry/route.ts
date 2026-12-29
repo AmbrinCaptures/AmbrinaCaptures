@@ -10,6 +10,9 @@ import { site } from "@/content/site";
  *   INQUIRY_TO_EMAIL    where inquiries should arrive
  *   INQUIRY_FROM_EMAIL  a sender on a domain verified in Resend,
  *                       e.g. "AmbrinaCaptures <inquiries@ambrinacaptures.com>"
+ * A copy also goes to AZ, the private studio app, when AZ_INQUIRY_URL is set
+ * (a secret address: keep it in Netlify, never in this repository).
+ *
  * The client also gets a short confirmation with what happens next (and, for
  * photo sessions, how to get ready). Without them the endpoint answers 503 and the form tells the visitor to
  * email directly. It never pretends a message was sent.
@@ -103,6 +106,44 @@ function confirmationBody(photo: boolean, project: boolean) {
   ].join("\n");
 }
 
+/**
+ * Adds the inquiry to AZ as a lead and a reply task. A problem here never
+ * changes what the visitor sees: the email is still the real delivery.
+ */
+async function copyToAz(d: Inquiry) {
+  const url = process.env.AZ_INQUIRY_URL;
+  if (!url) return;
+  const fields = {
+    name: d.name,
+    email: d.email,
+    phone: d.phone,
+    inquiry: pathInfo[d.path].title,
+    booking: d.projectType,
+    "session length": d.sessionLength,
+    locations: d.locations,
+    "group size": d.groupSize,
+    budget: d.budget,
+    dates: d.dates,
+    location: d.location,
+    organization: d.organization,
+    deliverables: d.deliverables.join(", "),
+    "deliverable notes": d.deliverableNotes,
+    "found via": d.discovery,
+    details: d.description,
+  };
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(fields),
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) throw new Error(`AZ responded ${res.status}`);
+  } catch (err) {
+    console.error("Inquiry copy to AZ failed", err);
+  }
+}
+
 export async function POST(request: Request) {
   const now = Date.now();
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
@@ -130,6 +171,9 @@ export async function POST(request: Request) {
   if (now - data.startedAt < MIN_FILL_MS) {
     return json({ ok: false, error: "rejected", message: "This inquiry could not be accepted. Please try again." }, 400);
   }
+
+  // Before the email, so AZ still has the lead if sending fails.
+  await copyToAz(data);
 
   const key = process.env.RESEND_API_KEY;
   const to = process.env.INQUIRY_TO_EMAIL;
